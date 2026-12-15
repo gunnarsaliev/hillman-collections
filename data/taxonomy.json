@@ -1,0 +1,1225 @@
+[
+  {
+    "key": "jackets-tops",
+    "names": {
+      "en": "Jackets & Tops",
+      "de": "Jagdjacken & Oberteile",
+      "fr": "Vestes & Hauts",
+      "ro": "Geci și topuri",
+      "bg": "Якета и горнища"
+    },
+    "categories": [
+      {
+        "key": "jackets-tops--all-jackets-tops",
+        "names": {
+          "en": "All Jackets & Tops",
+          "de": "Alle Jagdjacken & Oberteile",
+          "fr": "Toutes les vestes & hauts",
+          "ro": "Toate gecile și topurile",
+          "bg": "Всички якета и горнища"
+        },
+        "isAll": true,
+        "inMenu": true,
+        "menuHandle": "hunting-jackets-vests-tops"
+      },
+      {
+        "key": "jackets-tops--insulated-jackets",
+        "names": {
+          "en": "Insulated Jackets",
+          "de": "Winter-Jagdjacken",
+          "fr": "Vestes de chasse grand froid",
+          "ro": "Geci de vânătoare pentru iarnă",
+          "bg": "Зимни ловни якета"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "insulated-hunting-jackets-cold-weather-camo-gear"
+      },
+      {
+        "key": "jackets-tops--rain-jackets",
+        "names": {
+          "en": "Rain Jackets",
+          "de": "Regenjacken",
+          "fr": "Vestes de pluie",
+          "ro": "Geci impermeabile",
+          "bg": "Водоустойчиви ловни якета"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "waterproof-hunting-jackets-camo-rain-gear"
+      },
+      {
+        "key": "jackets-tops--down-jackets-insulators",
+        "names": {
+          "en": "Down Jackets & Insulators",
+          "de": "Daunen- und Steppjacken",
+          "fr": "Doudounes & isolation",
+          "ro": "Geci și veste cu puf",
+          "bg": "Пухени якета и изолация"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-down-jackets-puffers-insulation"
+      },
+      {
+        "key": "jackets-tops--wool-jackets-tops",
+        "names": {
+          "en": "Wool Jackets & Tops",
+          "de": "Loden-, Woll- und Merinobekleidung",
+          "fr": "Vestes & hauts en laine mérinos",
+          "ro": "Îmbrăcăminte din lână merinos",
+          "bg": "Вълнено и мерино облекло"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "wool-hunting-jackets-merino-clothes"
+      },
+      {
+        "key": "jackets-tops--softshell-fleece",
+        "names": {
+          "en": "Softshell & Fleece",
+          "de": "Softshell- und Fleecejacken",
+          "fr": "Softshell & polaire",
+          "ro": "Polare și geci softshell",
+          "bg": "Софтшел якета и полари"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-softshell-fleece-jackets"
+      },
+      {
+        "key": "jackets-tops--shirts-t-shirts",
+        "names": {
+          "en": "Shirts & T-Shirts",
+          "de": "Jagdhemden & T-Shirts",
+          "fr": "Chemises & T-shirts",
+          "ro": "Bluze și tricouri",
+          "bg": "Тениски, блузи и ризи"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-shirts-camo-t-shirts"
+      }
+    ]
+  },
+  {
+    "key": "pants-bottoms",
+    "names": {
+      "en": "Pants & Bottoms",
+      "de": "Jagdhosen",
+      "fr": "Pantalons",
+      "ro": "Pantaloni",
+      "bg": "Панталони"
+    },
+    "categories": [
+      {
+        "key": "pants-bottoms--all-pants-bottoms",
+        "names": {
+          "en": "All Pants & Bottoms",
+          "de": "Alle Jagdhosen",
+          "fr": "Tous les pantalons",
+          "ro": "Toți pantalonii",
+          "bg": "Всички панталони"
+        },
+        "isAll": true,
+        "inMenu": true,
+        "menuHandle": "hunting-pants-bibs"
+      },
+      {
+        "key": "pants-bottoms--insulated-waterproof-pants",
+        "names": {
+          "en": "Insulated Waterproof Pants",
+          "de": "Winter-Jagdhosen & Ansitzhosen",
+          "fr": "Pantalons isolés & imperméables",
+          "ro": "Pantaloni și salopete pentru iarnă",
+          "bg": "Зимни панталони и гащеризони"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "insulated-hunting-pants-bibs"
+      },
+      {
+        "key": "pants-bottoms--waterproof-rain-pants",
+        "names": {
+          "en": "Waterproof Rain Pants",
+          "de": "Wasserdichte Regenhosen",
+          "fr": "Pantalons de pluie imperméables",
+          "ro": "Pantaloni impermeabili",
+          "bg": "Водоустойчиви ловни панталони"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "waterproof-hunting-pants-bibs"
+      },
+      {
+        "key": "pants-bottoms--upland-hunting-pants",
+        "names": {
+          "en": "Upland Hunting Pants",
+          "de": "Dornenfeste Jagdhosen",
+          "fr": "Pantalons résistants aux broussailles",
+          "ro": "Pantaloni rezistenți la tufișuri și spini",
+          "bg": "Панталони за храсталаци и тръни"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "upland-hunting-pants-brush-brier-proof-gear"
+      },
+      {
+        "key": "pants-bottoms--base-layer-bottoms",
+        "names": {
+          "en": "Base Layer Bottoms",
+          "de": "Lange Unterhosen & Thermounterhosen",
+          "fr": "Caleçons longs",
+          "ro": "Colanți termici",
+          "bg": "Термо клинове"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-long-johns-base-layer-bottoms"
+      },
+      {
+        "key": "pants-bottoms--summer-lightweight-pants",
+        "names": {
+          "en": "Summer & Lightweight Pants",
+          "de": "Sommer-Jagdhosen",
+          "fr": "Pantalons d'été",
+          "ro": "Pantaloni de vară",
+          "bg": "Летни ловни панталони"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "performance-gear",
+    "names": {
+      "en": "Performance Gear",
+      "de": "Funktionsbekleidung",
+      "fr": "Vêtements techniques",
+      "ro": "Îmbrăcăminte tehnică",
+      "bg": "Функционално облекло"
+    },
+    "categories": [
+      {
+        "key": "performance-gear--all-performance-gear",
+        "names": {
+          "en": "All Performance Gear",
+          "de": "Alle Funktionsbekleidung",
+          "fr": "Tous les vêtements techniques",
+          "ro": "Toată îmbrăcămintea tehnică",
+          "bg": "Всичко функционално облекло"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "performance-gear--all-camo-gear",
+        "names": {
+          "en": "All Camo Gear",
+          "de": "Tarnbekleidung",
+          "fr": "Tout le camouflage",
+          "ro": "Îmbrăcăminte camuflaj",
+          "bg": "Камуфлажно облекло"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "camo-clothes-hunting-gear"
+      },
+      {
+        "key": "performance-gear--insulated-camo-jackets",
+        "names": {
+          "en": "Insulated Camo Jackets",
+          "de": "Winter-Tarnjacken",
+          "fr": "Vestes camouflage isolées",
+          "ro": "Geci camuflaj pentru iarnă",
+          "bg": "Зимни камуфлажни якета"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": null
+      },
+      {
+        "key": "performance-gear--camo-rain-jackets-tops",
+        "names": {
+          "en": "Camo Rain Jackets & Tops",
+          "de": "Tarnjacken & Oberteile",
+          "fr": "Vestes & hauts camouflage",
+          "ro": "Jachete și topuri camuflaj",
+          "bg": "Камуфлажни ловни якета"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "camo-jackets-hunting-clothes"
+      },
+      {
+        "key": "performance-gear--camo-pants-bottoms",
+        "names": {
+          "en": "Camo Pants & Bottoms",
+          "de": "Tarnhosen",
+          "fr": "Pantalons camouflage",
+          "ro": "Pantaloni și salopete camuflaj",
+          "bg": "Камуфлажни панталони"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "camo-pants-hunting-bibs"
+      },
+      {
+        "key": "performance-gear--outer-layers",
+        "names": {
+          "en": "Outer Layers",
+          "de": "Äußere Schichten",
+          "fr": "Couches extérieures",
+          "ro": "Straturi exterioare",
+          "bg": "Външни слоеве"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "waterproof-hunting-jackets-pants"
+      },
+      {
+        "key": "performance-gear--mid-layers",
+        "names": {
+          "en": "Mid-Layers",
+          "de": "Mittlere Schichten",
+          "fr": "Couches intermédiaires",
+          "ro": "Straturi intermediare",
+          "bg": "Междинни слоеве"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "extreme-cold-weather-hunting-clothes-mid-layers"
+      },
+      {
+        "key": "performance-gear--base-layers",
+        "names": {
+          "en": "Base Layers",
+          "de": "Thermounterwäsche",
+          "fr": "Couches de base",
+          "ro": "Straturi de bază",
+          "bg": "Базови слоеве и термо бельо"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-base-layers-merino-wool"
+      },
+      {
+        "key": "performance-gear--headwear",
+        "names": {
+          "en": "Headwear",
+          "de": "Jagdhüte, Caps & Mützen",
+          "fr": "Couvre-chefs",
+          "ro": "Căciuli și șepci",
+          "bg": "Шапки и маски"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-hats-caps-headwear"
+      }
+    ]
+  },
+  {
+    "key": "shop-by-condition",
+    "names": {
+      "en": "Shop by Condition",
+      "de": "Nach Wetter",
+      "fr": "Selon la météo",
+      "ro": "În funcție de vreme",
+      "bg": "Според времето"
+    },
+    "categories": [
+      {
+        "key": "shop-by-condition--all-conditions",
+        "names": {
+          "en": "All Conditions",
+          "de": "Alle Wetterbedingungen",
+          "fr": "Toutes les conditions météo",
+          "ro": "Toate condițiile de vreme",
+          "bg": "Всички метеорологични условия"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "shop-by-condition--hot",
+        "names": {
+          "en": "Hot",
+          "de": "Heißes Wetter",
+          "fr": "Temps chaud",
+          "ro": "Vreme caldă",
+          "bg": "Лятно ловно облекло"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hot-weather-hunting-clothes-gear"
+      },
+      {
+        "key": "shop-by-condition--warm",
+        "names": {
+          "en": "Warm",
+          "de": "Warmes Wetter",
+          "fr": "Été / Automne",
+          "ro": "Vreme blândă",
+          "bg": "Топло време"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "warm-weather-hunting-clothes-gear"
+      },
+      {
+        "key": "shop-by-condition--rain",
+        "names": {
+          "en": "Rain",
+          "de": "Regenbekleidung",
+          "fr": "Vêtements de pluie",
+          "ro": "Haine impermeabile",
+          "bg": "Водоустойчиви ловни дрехи"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-rain-gear-waterproof-clothes"
+      },
+      {
+        "key": "shop-by-condition--cold",
+        "names": {
+          "en": "Cold",
+          "de": "Kaltes Wetter",
+          "fr": "Hiver",
+          "ro": "Îmbrăcăminte iarnă",
+          "bg": "Зимно ловно облекло"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "cold-weather-hunting-gear-insulated-clothes"
+      },
+      {
+        "key": "shop-by-condition--freezing",
+        "names": {
+          "en": "Freezing",
+          "de": "Extreme Kälte",
+          "fr": "Grand froid",
+          "ro": "Frig extrem",
+          "bg": "Екстремен студ"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "warmest-hunting-clothes-gear"
+      },
+      {
+        "key": "shop-by-condition--heated-gear",
+        "names": {
+          "en": "Heated Gear",
+          "de": "Beheizbare Jagdbekleidung",
+          "fr": "Vêtements chauffants",
+          "ro": "Îmbrăcăminte încălzită",
+          "bg": "Облекло с подгряване"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "shop-by-pursuit",
+    "names": {
+      "en": "Shop by Pursuit",
+      "de": "Nach Jagdart",
+      "fr": "Par type de chasse",
+      "ro": "După tipul de vânătoare",
+      "bg": "По вид лов"
+    },
+    "categories": [
+      {
+        "key": "shop-by-pursuit--all-pursuits",
+        "names": {
+          "en": "All Pursuits",
+          "de": "Alle Jagdarten",
+          "fr": "Tous les types de chasse",
+          "ro": "Toate tipurile de vânătoare",
+          "bg": "Всички видове лов"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "shop-by-pursuit--elk-hunting",
+        "names": {
+          "en": "Elk Hunting",
+          "de": "Elchjagd",
+          "fr": "Chasse à l'élan",
+          "ro": "Vânătoare de elan",
+          "bg": "Лов на лос"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "elk-hunting-gear-clothes-boots"
+      },
+      {
+        "key": "shop-by-pursuit--whitetail",
+        "names": {
+          "en": "Whitetail",
+          "de": "Hirschjagd",
+          "fr": "Chasse au cerf",
+          "ro": "Vânătoare de cerb",
+          "bg": "Лов на елен"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "whitetail-deer-hunting-gear"
+      },
+      {
+        "key": "shop-by-pursuit--turkey",
+        "names": {
+          "en": "Turkey",
+          "de": "Truthahnjagd",
+          "fr": "Chasse à la dinde",
+          "ro": "Vânătoare de curcan",
+          "bg": "Лов на пуйка"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "turkey-hunting-gear-camo-clothes-boots"
+      },
+      {
+        "key": "shop-by-pursuit--upland",
+        "names": {
+          "en": "Upland",
+          "de": "Niederwildjagd",
+          "fr": "Chasse au petit gibier",
+          "ro": "Vânătoare de vânat mic",
+          "bg": "Лов на дребен дивеч"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "upland-hunting-gear-boots-clothing"
+      },
+      {
+        "key": "shop-by-pursuit--waterfowl",
+        "names": {
+          "en": "Waterfowl",
+          "de": "Entenjagd",
+          "fr": "Gibier d'eau",
+          "ro": "Vânătoare de rațe",
+          "bg": "Лов на патици"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "duck-hunting-gear-clothes"
+      },
+      {
+        "key": "shop-by-pursuit--bow-hunting",
+        "names": {
+          "en": "Bow Hunting",
+          "de": "Bogenjagd",
+          "fr": "Chasse à l'arc",
+          "ro": "Vânătoare cu arcul",
+          "bg": "Лов с лък"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "bow-hunting-gear-clothing"
+      },
+      {
+        "key": "shop-by-pursuit--big-game",
+        "names": {
+          "en": "Big Game",
+          "de": "Hochwildjagd",
+          "fr": "Grand gibier",
+          "ro": "Vânat mare",
+          "bg": "Едър дивеч"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "shop-by-pursuit--season-s-best-gear",
+        "names": {
+          "en": "Season's Best Gear",
+          "de": "Das Beste der Saison",
+          "fr": "Le meilleur de la saison",
+          "ro": "Echipament esențial pentru sezon",
+          "bg": "За всеки ловен сезон"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "footwear",
+    "names": {
+      "en": "Footwear",
+      "de": "Jagdstiefel & Jagdschuhe",
+      "fr": "Chaussures & Bottes",
+      "ro": "Încălțăminte",
+      "bg": "Обувки"
+    },
+    "categories": [
+      {
+        "key": "footwear--all-footwear",
+        "names": {
+          "en": "All Footwear",
+          "de": "Alle Jagdstiefel & Jagdschuhe",
+          "fr": "Toutes les chaussures & bottes",
+          "ro": "Toată încălțămintea",
+          "bg": "Всички обувки"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "footwear--hunting-boots-for-men",
+        "names": {
+          "en": "Hunting Boots for Men",
+          "de": "Jagdstiefel für Herren",
+          "fr": "Chaussures & bottes de chasse",
+          "ro": "Bocanci și ghete de vânătoare",
+          "bg": "Ловни обувки"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "hunting-boots-men-s-hunt-footwear"
+      },
+      {
+        "key": "footwear--insulated-hunting-boots",
+        "names": {
+          "en": "Insulated Hunting Boots",
+          "de": "Isolierte Jagdstiefel",
+          "fr": "Bottes de chasse isolées",
+          "ro": "Bocanci de vânătoare izolați",
+          "bg": "Зимни ловни обувки"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "insulated-hunting-boots"
+      },
+      {
+        "key": "footwear--waterproof-hunting-boots",
+        "names": {
+          "en": "Waterproof Hunting Boots",
+          "de": "Wasserdichte Jagdstiefel",
+          "fr": "Bottes de chasse imperméables",
+          "ro": "Bocanci de vânătoare impermeabili",
+          "bg": "Водоустойчиви ловни обувки"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "waterproof-hunting-boots"
+      },
+      {
+        "key": "footwear--lightweight-hunting-boots",
+        "names": {
+          "en": "Lightweight Hunting Boots",
+          "de": "Leichte Jagdstiefel",
+          "fr": "Bottes de chasse légères",
+          "ro": "Bocanci de vânătoare ușori",
+          "bg": "Леки ловни обувки"
+        },
+        "isAll": false,
+        "inMenu": true,
+        "menuHandle": "best-lightweight-hunting-boots"
+      },
+      {
+        "key": "footwear--wide-fit-ee-hunting-boots",
+        "names": {
+          "en": "Wide Fit (EE) Hunting Boots",
+          "de": "Jagdstiefel für breite Füße (EE)",
+          "fr": "Bottes et chaussures larges (EE)",
+          "ro": "Bocanci pentru picior lat (EE)",
+          "bg": "Обувки за широко ходило (ЕЕ)"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "footwear--hunting-trainers",
+        "names": {
+          "en": "Hunting Trainers",
+          "de": "Jagd-Sportschuhe",
+          "fr": "Baskets de chasse",
+          "ro": "Pantofi sport de vânătoare",
+          "bg": "Ловни маратонки"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "footwear--hunting-socks",
+        "names": {
+          "en": "Hunting Socks",
+          "de": "Jagdsocken",
+          "fr": "Chaussettes de chasse",
+          "ro": "Șosete de vânătoare",
+          "bg": "Ловни чорапи"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "gear-accessories",
+    "names": {
+      "en": "Gear & Accessories",
+      "de": "Jagdzubehör & Jagdausrüstung",
+      "fr": "Équipement & Accessoires",
+      "ro": "Echipament și accesorii",
+      "bg": "Оборудване и аксесоари"
+    },
+    "categories": [
+      {
+        "key": "gear-accessories--all-gear-accessories",
+        "names": {
+          "en": "All Gear & Accessories",
+          "de": "Alles Jagdzubehör & Jagdausrüstung",
+          "fr": "Tout l'équipement & les accessoires",
+          "ro": "Toate echipamentele și accesoriile",
+          "bg": "Всичко оборудване и аксесоари"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gear-accessories--hunting-backpacks-bags",
+        "names": {
+          "en": "Hunting Backpacks & Bags",
+          "de": "Jagdrucksäcke",
+          "fr": "Sacs à dos",
+          "ro": "Rucsacuri de vânătoare",
+          "bg": "Ловни раници"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gear-accessories--cartridge-belts-pouches",
+        "names": {
+          "en": "Cartridge Belts & Pouches",
+          "de": "Patronengürtel & Patronenetuis",
+          "fr": "Porte-cartouches",
+          "ro": "Cartușiere",
+          "bg": "Паласки и патрондаши"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gear-accessories--gun-cases",
+        "names": {
+          "en": "Gun Cases",
+          "de": "Gewehrfutterale",
+          "fr": "Étuis à fusil",
+          "ro": "Huse pentru armă",
+          "bg": "Калъфи за оръжие"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gear-accessories--raincovers",
+        "names": {
+          "en": "Raincovers",
+          "de": "Regenhüllen",
+          "fr": "Housses de pluie",
+          "ro": "Huse de ploaie",
+          "bg": "Дъждобрани"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gear-accessories--safety-gear-blaze-hi-vis",
+        "names": {
+          "en": "Safety Gear (Blaze / Hi-Vis)",
+          "de": "Sicherheitsausrüstung",
+          "fr": "Équipement de sécurité",
+          "ro": "Echipament de siguranță",
+          "bg": "Оборудване за безопасност"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "gamewear-3d-wildlife-t-shirts-towels",
+    "names": {
+      "en": "Gamewear 3D (Wildlife T-Shirts & Towels)",
+      "de": "Gamewear 3D (Wildtier-T-Shirts & Handtücher)",
+      "fr": "Gamewear 3D (T-shirts et serviettes)",
+      "ro": "Gamewear 3D (tricouri și prosoape)",
+      "bg": "Gamewear 3D (тениски и хавлии с дивеч)"
+    },
+    "categories": [
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--all-gamewear-3d",
+        "names": {
+          "en": "All Gamewear 3D",
+          "de": "Alle Gamewear 3D",
+          "fr": "Tout Gamewear 3D",
+          "ro": "Toate Gamewear 3D",
+          "bg": "Всички Gamewear 3D"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--short-sleeve-t-shirts-europe",
+        "names": {
+          "en": "Short Sleeve T-Shirts Europe",
+          "de": "Kurzarm-T-Shirts Europa",
+          "fr": "T-shirts manches courtes Europe",
+          "ro": "Tricouri mânecă scurtă Europa",
+          "bg": "Тениски къс ръкав Европа"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--long-sleeve-t-shirts-europe",
+        "names": {
+          "en": "Long Sleeve T-Shirts Europe",
+          "de": "Langarmshirts Europa",
+          "fr": "T-shirts manches longues Europe",
+          "ro": "Tricouri mânecă lungă Europa",
+          "bg": "Тениски дълъг ръкав Европа"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--t-shirts-america",
+        "names": {
+          "en": "T-Shirts America",
+          "de": "T-Shirts Amerika",
+          "fr": "T-shirts America",
+          "ro": "Tricouri America",
+          "bg": "Тениски Америка"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--dgt-t-shirts",
+        "names": {
+          "en": "DGT T-Shirts",
+          "de": "DGT T-Shirts",
+          "fr": "T-shirts DGT",
+          "ro": "Tricouri DGT",
+          "bg": "Тениски DGT"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--hoodies",
+        "names": {
+          "en": "Hoodies",
+          "de": "Hoodies",
+          "fr": "Hoodies",
+          "ro": "Hanorace",
+          "bg": "Суитшърти с качулка"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--towels",
+        "names": {
+          "en": "Towels",
+          "de": "Handtücher",
+          "fr": "Serviettes",
+          "ro": "Prosoape",
+          "bg": "Хавлии"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "gamewear-3d-wildlife-t-shirts-towels--wildlife-themes",
+        "names": {
+          "en": "Wildlife Themes",
+          "de": "Wildtier-Motive",
+          "fr": "Faune sauvage",
+          "ro": "Animale sălbatice",
+          "bg": "Теми с дивеч"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "product-lines-collections",
+    "names": {
+      "en": "Product Lines & Collections",
+      "de": "Kollektionen",
+      "fr": "Collections",
+      "ro": "Colecții",
+      "bg": "Колекции"
+    },
+    "categories": [
+      {
+        "key": "product-lines-collections--all-product-lines-collections",
+        "names": {
+          "en": "All Product Lines & Collections",
+          "de": "Alle Kollektionen",
+          "fr": "Toutes les collections",
+          "ro": "Toate colecțiile",
+          "bg": "Всички колекции"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "product-lines-collections--5wl-alpha-collection",
+        "names": {
+          "en": "5WL Alpha Collection",
+          "de": "5WL Alpha Kollektion",
+          "fr": "Collection 5WL Alpha",
+          "ro": "Colecția 5WL Alpha",
+          "bg": "Колекция 5WL Алфа"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "product-lines-collections--fusion-collection",
+        "names": {
+          "en": "Fusion Collection",
+          "de": "Fusion Collection",
+          "fr": "Fusion Collection",
+          "ro": "Fusion Collection",
+          "bg": "Колекция Fusion"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "product-lines-collections--dgt-collection",
+        "names": {
+          "en": "DGT Collection",
+          "de": "DGT Kollektion",
+          "fr": "DGT Collection",
+          "ro": "Colecția DGT",
+          "bg": "DGT колекция"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "product-lines-collections--xpr",
+        "names": {
+          "en": "XPR",
+          "de": "XPR",
+          "fr": "XPR",
+          "ro": "XPR",
+          "bg": "XPR"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "product-lines-collections--summer-collection",
+        "names": {
+          "en": "Summer Collection",
+          "de": "Sommerkollektion",
+          "fr": "Collection Été",
+          "ro": "Colecția de vară",
+          "bg": "Лятна колекция"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "new-best-sellers-pre-order",
+    "names": {
+      "en": "New, Best Sellers & Pre-Order",
+      "de": "Neuheiten, Bestseller & Vorbestellung",
+      "fr": "Nouveautés, Meilleures ventes & Précommande",
+      "ro": "Noutăți, cele mai vândute și precomenzi",
+      "bg": "Нови, най-продавани и предварителни поръчки"
+    },
+    "categories": [
+      {
+        "key": "new-best-sellers-pre-order--all-new-best-sellers-pre-order",
+        "names": {
+          "en": "All New, Best Sellers & Pre-Order",
+          "de": "Alle Neuheiten, Bestseller & Vorbestellungen",
+          "fr": "Toutes les nouveautés, meilleures ventes & précommandes",
+          "ro": "Toate noutățile, cele mai vândute și precomenzile",
+          "bg": "Всички нови, най-продавани и предварителни поръчки"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "new-best-sellers-pre-order--new-arrivals",
+        "names": {
+          "en": "New Arrivals",
+          "de": "Neue Jagdausrüstung",
+          "fr": "Nouveaux équipements",
+          "ro": "Echipament nou",
+          "bg": "Нова ловна екипировка"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "new-best-sellers-pre-order--best-sellers",
+        "names": {
+          "en": "Best Sellers",
+          "de": "Bestseller",
+          "fr": "Meilleures ventes",
+          "ro": "Cele mai vândute",
+          "bg": "Най-продавани"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "new-best-sellers-pre-order--hot-products",
+        "names": {
+          "en": "Hot Products",
+          "de": "HOT Products",
+          "fr": "Produits phares",
+          "ro": "Produse populare",
+          "bg": "Горещи продукти"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "new-best-sellers-pre-order--pre-order",
+        "names": {
+          "en": "Pre-Order",
+          "de": "Vorbesteller-Kollektion",
+          "fr": "Collection Précommande",
+          "ro": "Precomandă",
+          "bg": "Предварителна поръчка"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "deals",
+    "names": {
+      "en": "Deals",
+      "de": "Angebote",
+      "fr": "Bonnes affaires & Promotions",
+      "ro": "Oferte și reduceri",
+      "bg": "Промо оферти и разпродажби"
+    },
+    "categories": [
+      {
+        "key": "deals--all-deals",
+        "names": {
+          "en": "All Deals",
+          "de": "Alle Angebote",
+          "fr": "Toutes les bonnes affaires & promotions",
+          "ro": "Toate ofertele și reducerile",
+          "bg": "Всички промо оферти и разпродажби"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--outlet-clearance",
+        "names": {
+          "en": "Outlet & Clearance",
+          "de": "Outlet & Sale",
+          "fr": "Fins de série",
+          "ro": "Outlet",
+          "bg": "Аутлет"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--hunting-gear-deals",
+        "names": {
+          "en": "Hunting Gear Deals",
+          "de": "Top-Angebote für Jäger",
+          "fr": "Bonnes affaires chasse",
+          "ro": "Oferte de vânătoare",
+          "bg": "Промо оферти"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--hunting-sale",
+        "names": {
+          "en": "Hunting Sale",
+          "de": "Hunting Sale",
+          "fr": "Hunting Sale",
+          "ro": "Reduceri de vânătoare",
+          "bg": "Ловна разпродажба"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--camo-sale-50-off",
+        "names": {
+          "en": "Camo Sale (50% Off)",
+          "de": "Camo Sale (-50 %)",
+          "fr": "Liquidation camouflage (-50 %)",
+          "ro": "Vânzare finală de camuflaj (-50%)",
+          "bg": "Разпродажба на камуфлаж (-50%)"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--size-clearance",
+        "names": {
+          "en": "Size Clearance",
+          "de": "Restgrößen",
+          "fr": "Promotions par taille",
+          "ro": "Lichidare pe mărimi",
+          "bg": "Разпродажба по размер"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--black-friday",
+        "names": {
+          "en": "Black Friday",
+          "de": "Black Friday",
+          "fr": "Black Friday",
+          "ro": "Black Friday",
+          "bg": "Черен петък"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "deals--christmas-gifts",
+        "names": {
+          "en": "Christmas & Gifts",
+          "de": "Weihnachts- und Neujahrsgeschenke",
+          "fr": "Cadeaux de Noël et du Nouvel An",
+          "ro": "Cadouri de Crăciun și Anul Nou",
+          "bg": "Коледни и новогодишни подаръци"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  },
+  {
+    "key": "all-products-feeds-internal",
+    "names": {
+      "en": "All Products & Feeds (Internal)",
+      "de": "Alle Produkte & Feeds (intern)",
+      "fr": "Tous les produits & flux (interne)",
+      "ro": "Toate produsele și feedurile (intern)",
+      "bg": "Всички продукти и фийдове (вътрешни)"
+    },
+    "categories": [
+      {
+        "key": "all-products-feeds-internal--all-products-feeds",
+        "names": {
+          "en": "All Products & Feeds",
+          "de": "Alle Produkte & Feeds",
+          "fr": "Tous les produits & flux",
+          "ro": "Toate produsele și feedurile",
+          "bg": "Всички продукти и фийдове"
+        },
+        "isAll": true,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "all-products-feeds-internal--all-products",
+        "names": {
+          "en": "All Products",
+          "de": "Alle Produkte",
+          "fr": "Tous les produits",
+          "ro": "Toate produsele",
+          "bg": "Всички продукти"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "all-products-feeds-internal--marketing-feeds",
+        "names": {
+          "en": "Marketing Feeds",
+          "de": "Marketing-Feeds",
+          "fr": "Flux marketing",
+          "ro": "Feeduri de marketing",
+          "bg": "Маркетингови фийдове"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      },
+      {
+        "key": "all-products-feeds-internal--other-uncategorized",
+        "names": {
+          "en": "Other / Uncategorized",
+          "de": "Sonstiges",
+          "fr": "Autres",
+          "ro": "Altele",
+          "bg": "Други"
+        },
+        "isAll": false,
+        "inMenu": false,
+        "menuHandle": null
+      }
+    ]
+  }
+]
