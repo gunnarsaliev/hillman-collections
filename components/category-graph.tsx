@@ -41,6 +41,8 @@ type TreeItem = {
   count?: number
   strong?: boolean
   isAll?: boolean
+  /** Not shown in the Online Store. */
+  inactive?: boolean
   /** The record its "…" menu edits. */
   target: Target
   children?: TreeItem[]
@@ -94,7 +96,8 @@ function toTree(stores: GraphStore[]): TreeItem[] {
           id: `${sub.id}/${c.id}`,
           label: c.title,
           target: { type: "collection", docId: c.docId },
-          title: `${c.title}\n/${c.handle}`,
+          title: `${c.title}\n/${c.handle}${c.inactive ? "\nInactive" : ""}`,
+          inactive: c.inactive,
         })),
       })),
     })),
@@ -153,7 +156,11 @@ function Item({ id, data }: NodeProps<ItemNode>) {
         name={data.label}
         nameEn={data.nameEn ?? ""}
         showName
-        className={cn("min-w-0 flex-1 truncate", data.strong && "font-medium")}
+        className={cn(
+          "min-w-0 flex-1 truncate",
+          data.strong && "font-medium",
+          data.inactive && "text-muted-foreground line-through"
+        )}
       />
       {data.count !== undefined && (
         <span className="shrink-0 rounded-full bg-muted px-1.5 font-mono text-[11px] text-muted-foreground tabular-nums">

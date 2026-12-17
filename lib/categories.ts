@@ -11,6 +11,11 @@ export type CollectionSummary = {
   title: string
   handle: string
   productCount: number | null
+  /** Not shown in the Online Store. False if its status is not known. */
+  inactive: boolean
+  /** The breadcrumb its page is placed under. */
+  breadcrumbId: number | null
+  underHome: boolean
 }
 
 export type SubcategorySummary = {
@@ -33,10 +38,40 @@ export type CategorySummary = {
   subcategories: SubcategorySummary[]
 }
 
+/** A collection in the breadcrumbs view. */
+export type BreadcrumbCollection = Pick<
+  CollectionSummary,
+  "docId" | "title" | "handle" | "inactive"
+>
+
+/** A level of a breadcrumb trail. Only the first level has children. */
+export type BreadcrumbSummary = {
+  id: string
+  docId: number
+  /** Name in the store's language. */
+  name: string
+  nameEn: string
+  /** What it links to, or null if that collection doesn't exist yet. */
+  collection: BreadcrumbCollection | null
+  /** Other collection pages shown under it. They are not levels. */
+  placed: BreadcrumbCollection[]
+  /** Never part of the trail of a product. */
+  collectionPagesOnly: boolean
+  children: BreadcrumbSummary[]
+}
+
 export type StoreSummary = {
   docId: number
   code: StoreCode
   name: string
+  language: StoreLanguage
   collectionCount: number
   categories: CategorySummary[]
+  breadcrumbs: BreadcrumbSummary[]
+  /** Collections placed directly under Home. */
+  underHome: BreadcrumbCollection[]
+  /** Collections without a place in the breadcrumbs, except inactive ones. */
+  unplaced: BreadcrumbCollection[]
+  /** How many collections are not inactive, and how many of those have a place. */
+  coverage: { placed: number; total: number }
 }

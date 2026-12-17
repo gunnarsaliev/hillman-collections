@@ -5,6 +5,7 @@ import { postgresAdapter } from "@payloadcms/db-postgres"
 import { buildConfig } from "payload"
 import sharp from "sharp"
 
+import { Breadcrumbs } from "./cms/breadcrumbs"
 import { Categories } from "./cms/categories"
 import { MainCategories } from "./cms/main-categories"
 import { ShopifyCollections } from "./cms/shopify-collections"
@@ -19,7 +20,14 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: dirname },
   },
-  collections: [ShopifyCollections, Categories, MainCategories, Stores, Users],
+  collections: [
+    ShopifyCollections,
+    Categories,
+    MainCategories,
+    Breadcrumbs,
+    Stores,
+    Users,
+  ],
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   db: postgresAdapter({

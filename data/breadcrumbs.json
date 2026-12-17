@@ -1,0 +1,840 @@
+{
+  "stores": [
+    {
+      "code": "USA",
+      "breadcrumbs": [
+        {
+          "name": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "merino-wool-hunting-clothes",
+            "merino-wool-hunting-clothing",
+            "waterproof-hunting-clothes",
+            "extreme-cold-weather-hunting-clothes-mid-layers",
+            "heated-hunting-gear",
+            "hunting-camo-jackets-pants-best-camouflage-clothes-and-waterproof-gear",
+            "camo-clothes-gear",
+            "fusion-collection",
+            "hot-weather-hunting-clothes",
+            "warm-weather-hunting-clothes",
+            "hunting-rain-gear-waterproof-clothes",
+            "cold-weather-insulated-hunting-clothes",
+            "warmest-hunting-clothes-extreme-cold-weather",
+            "best-extreme-cold-weather-hunting-gear-warmest-insulated-winter-clothes"
+          ],
+          "children": [
+            {
+              "name": "Hunting Jackets",
+              "handle": "hunting-jackets-men-s",
+              "collections": [
+                "cold-weather-hunting-jackets-men-s",
+                "insulated-hunting-jackets-cold-weather",
+                "waterproof-hunting-jacket",
+                "down-hunting-jackets-puffers-vests",
+                "best-packable-hunting-goose-down-puffy-jackets-puffer-vests-mens-womens-quality-clothing-brands",
+                "best-polar-fleece-hunting-clothes-softshell-jackets",
+                "hunting-softshell-fleece-jackets",
+                "camo-hunting-jackets",
+                "camo-rain-jackets-lightweight-rainwear",
+                "best-camo-hunting-jackets-top-mens-womens-camouflage-clothes-waterproof-gear"
+              ]
+            },
+            {
+              "name": "Hunting Pants",
+              "handle": "hunting-pants-bibs",
+              "collections": [
+                "insulated-hunting-pants-bibs",
+                "waterproof-hunting-pants-bibs",
+                "upland-hunting-pants-brush-briar-proof",
+                "waterproof-briar-pants",
+                "camo-hunting-pants",
+                "hunting-camo-pants-bibs-overalls-best-camouflage-patterns-brands"
+              ]
+            },
+            {
+              "name": "Hunting Base Layers",
+              "handle": "hunting-base-layers-merino-wool-clothes",
+              "collections": [
+                "hunting-long-johns-base-layer-bottoms",
+                "merino-wool-long-johns-hunting",
+                "all-base-layers",
+                "s-base-layers",
+                "best-merino-wool-hunting-clothes-quality-base-layers-jackets-top-brand-gear-mens-womens"
+              ]
+            },
+            {
+              "name": "Hunting Shirts",
+              "handle": "hunting-shirts-camo-t-shirts",
+              "collections": [
+                "camo-hunting-t-shirts-merino-wool-base-layers-thermal-underwear",
+                "dgt-collection"
+              ]
+            },
+            {
+              "name": "Hunting Hats",
+              "handle": "hunting-hats-caps-headwear"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Boots",
+          "handle": "hunting-boots-men-s-hunt-footwear",
+          "collections": ["footwear"],
+          "children": [
+            {
+              "name": "Waterproof Hunting Boots",
+              "handle": "waterproof-hunting-boots"
+            },
+            {
+              "name": "Insulated Hunting Boots",
+              "handle": "insulated-hunting-boots"
+            },
+            {
+              "name": "Lightweight Hunting Boots",
+              "handle": "best-lightweight-hunting-boots"
+            },
+            {
+              "name": "Wide Hunting Boots",
+              "handle": "extra-wide-hunting-boots-wide-hunt-footwear"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Backpacks",
+          "handle": "hunting-backpacks-waterproof-camo-saddle-packs-summit-chairpack-alternatives-built-in-folding-chair"
+        },
+        {
+          "name": "Hunting Accessories",
+          "handle": "best-hunting-equipment-quality-accessories-shotgun-rifle-pouch-cartridge-belts-stock-protector",
+          "children": [
+            {
+              "name": "Cartridge Belts & Pouches",
+              "handle": "cartridge-belt-ammo-bullet-wallet"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Gear by Pursuit",
+          "handle": null,
+          "collectionPagesOnly": true,
+          "collections": [
+            "elk-hunting-gear-clothes-boots",
+            "whitetail-deer-hunting-gear",
+            "turkey-hunting-gear-camo-clothes-boots",
+            "upland-hunting-gear-boots-clothing",
+            "duck-hunting-gear-clothes",
+            "bow-hunting-gear-clothing"
+          ]
+        }
+      ],
+      "underHome": [
+        "hunting-new-arrivals-latest-gear",
+        "new-hunting-gear-2025-explore-hillmans-clothes-boots-and-equipment",
+        "best-sellers",
+        "best-selling-products",
+        "hunting-best-sellers",
+        "hunting-gear-sale-clothes-clearance",
+        "hunting-outlet-clothes-sale-sale-gear-clearance-discount-codes",
+        "best-christmas-new-year-gifts-for-hunters"
+      ]
+    },
+    {
+      "code": "BG",
+      "breadcrumbs": [
+        {
+          "name": "Ловно облекло",
+          "nameEn": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "vulneno-lovno-obleklo",
+            "lovno-obleklo-merino-valna",
+            "zimno-lovno-obleklo-lovni-drehi-zima",
+            "all-winter-gear",
+            "lovni-drehi-vodoustoichivi",
+            "lyatno-lovno-obleklo",
+            "the-5wl-alpha-ultralight-hunting-collection"
+          ],
+          "children": [
+            {
+              "name": "Ловни якета",
+              "nameEn": "Hunting Jackets",
+              "handle": null,
+              "collections": [
+                "zimni-lovni-yaketa",
+                "lovni-yaketa-za-lov",
+                "zimni-lovni-yaketa-izolaciya-puh",
+                "lovno-obleklo-polareni-bluzi-softshell-yaketa",
+                "kamuflazhni-lovni-yaketa"
+              ]
+            },
+            {
+              "name": "Ловни панталони",
+              "nameEn": "Hunting Pants",
+              "handle": null,
+              "collections": [
+                "zimni-lovni-pantaloni",
+                "lovni-pantaloni-za-lov",
+                "letni-lovni-pantaloni",
+                "lovni-pantaloni-kamuflazh-vodoustoichivi",
+                "w-pants"
+              ]
+            },
+            {
+              "name": "Термо бельо за лов",
+              "nameEn": "Hunting Base Layers",
+              "handle": "termo-belio-za-lov",
+              "collections": [
+                "termo-izolatori-lovni-drehi",
+                "termo-klin-za-lov",
+                "termo-belio-lovni-klinove",
+                "lovno-belyo"
+              ]
+            },
+            {
+              "name": "Ловни тениски, блузи и ризи",
+              "nameEn": "Hunting Shirts",
+              "handle": "lovno-obleklo-teniski-bluzi-rizi"
+            }
+          ]
+        },
+        {
+          "name": "Ловни обувки",
+          "nameEn": "Hunting Boots",
+          "handle": "lovni-obuvki-za-lov",
+          "collections": ["footwear"],
+          "children": [
+            {
+              "name": "Ловни обувки за широко ходило",
+              "nameEn": "Wide Hunting Boots",
+              "handle": "custom-collection"
+            }
+          ]
+        },
+        {
+          "name": "Ловни раници",
+          "nameEn": "Hunting Backpacks",
+          "handle": "lovni-ranici"
+        },
+        {
+          "name": "Ловно оборудване и аксесоари",
+          "nameEn": "Hunting Accessories",
+          "handle": "lovno-oborudvane-kalaf-puska-carabina-patrondash-ranici-lov"
+        },
+        {
+          "name": "Тениски и хавлии Gamewear 3D",
+          "nameEn": "Gamewear 3D T-Shirts & Towels",
+          "handle": "gamewear-3d",
+          "collections": [
+            "gamewear3d-print-teniski-havlieni-karpi-elen-sarna-divo-prase"
+          ]
+        }
+      ],
+      "underHome": [
+        "novi-produkti",
+        "evtini-lovni-drehi-oborudvane-lov-pantaloni-teniski-iake-yake-vseki-loven-sezon",
+        "promo-oferti",
+        "custom-collection-1"
+      ]
+    },
+    {
+      "code": "UK",
+      "breadcrumbs": [
+        {
+          "name": "Hunting Clothing",
+          "nameEn": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "merino",
+            "merino-wool-hunting-clothing",
+            "hunting-fleece-merino-mid-layers-cold-weather",
+            "summer-hunting-jacket-trousers-vests-shirts-uk",
+            "winter",
+            "all-winter-gear",
+            "winter-shooting-clothing-uk-waterproof-hunting-jackets",
+            "the-5wl-alpha-ultralight-hunting-collection",
+            "merino-beanie"
+          ],
+          "children": [
+            {
+              "name": "Hunting Jackets",
+              "nameEn": "Hunting Jackets",
+              "handle": null,
+              "collections": [
+                "winter-shooting-jackets-hunting-coats-uk",
+                "waterproof-hunting-jackets-rain-gear-uk",
+                "hunting-rain-jackets-waterproof-shooting-clothing-packable-gear",
+                "best-packable-hunting-goose-down-puffy-jackets-puffer-vests-mens-womens-quality-clothing-brands",
+                "best-polar-fleece-hunting-clothes-softshell-jackets",
+                "camo-shooting-jackets"
+              ]
+            },
+            {
+              "name": "Hunting Trousers",
+              "nameEn": "Hunting Trousers",
+              "handle": "hunting-pants",
+              "collections": [
+                "insulated-waterproof-hunting-trousers",
+                "waterproof-mens-shooting-hunting-trousers",
+                "upland-hunting-trousers-brush-shooting",
+                "shooting-camo-trousers-uk-waterproof-hunting-gear"
+              ]
+            },
+            {
+              "name": "Hunting Base Layers",
+              "nameEn": "Hunting Base Layers",
+              "handle": "merino-wool-hunting-base-layers-thermal-underwear",
+              "collections": [
+                "base-layers",
+                "base-layer-bottoms-thermal-leggings-hunting",
+                "merino-wool-long-johns-hunting",
+                "best-merino-wool-hunting-clothes-quality-base-layers-jackets-top-brand-gear-mens-womens"
+              ]
+            },
+            {
+              "name": "Hunting Shirts",
+              "nameEn": "Hunting Shirts",
+              "handle": "camo-hunting-t-shirts-merino-wool-base-layers-thermal-underwear"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Footwear",
+          "nameEn": "Hunting Footwear",
+          "handle": "footwear",
+          "children": [
+            {
+              "name": "Hunting Boots",
+              "nameEn": "Hunting Boots",
+              "handle": "mens-hunting-boots",
+              "collections": ["wide-fit-hunting-boots"]
+            },
+            {
+              "name": "Waterproof Hunting Boots",
+              "nameEn": "Waterproof Hunting Boots",
+              "handle": "waterproof-hunting-boots"
+            },
+            {
+              "name": "Insulated Hunting Boots",
+              "nameEn": "Insulated Hunting Boots",
+              "handle": "insulated-hunting-boots"
+            },
+            {
+              "name": "Lightweight Hunting Boots",
+              "nameEn": "Lightweight Hunting Boots",
+              "handle": "lightweight-hunting-boots"
+            },
+            {
+              "name": "Wide Fit Hunting Boots",
+              "nameEn": "Wide Fit Hunting Boots",
+              "handle": "extra-wide-hunting-boots-wide-hunt-footwear"
+            },
+            {
+              "name": "Hunting Trainers",
+              "nameEn": "Hunting Trainers",
+              "handle": "hunting-trainers"
+            },
+            {
+              "name": "Hunting Socks",
+              "nameEn": "Hunting Socks",
+              "handle": "hunting-socks"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Backpacks",
+          "nameEn": "Hunting Backpacks",
+          "handle": "hunting-backpacks-uk",
+          "collections": ["hunting-backpacks-shooting-bags"]
+        },
+        {
+          "name": "Hunting Accessories",
+          "nameEn": "Hunting Accessories",
+          "handle": "hunting-equipment-accessories-uk",
+          "collections": ["shooting-accessories-equipment"],
+          "children": [
+            {
+              "name": "Cartridge Belts & Pouches",
+              "nameEn": "Cartridge Belts & Pouches",
+              "handle": "cartridge-belt-ammo-bullet-pouch"
+            }
+          ]
+        },
+        {
+          "name": "Gamewear 3D T-Shirts & Towels",
+          "nameEn": "Gamewear 3D T-Shirts & Towels",
+          "handle": "gamewear-wildlife-t-shirts-towels-elk-red-deer-roe-deer-wild-boar",
+          "collections": ["towels"]
+        }
+      ],
+      "underHome": [
+        "new-hunting-gear-2026-explore-hillmans-clothes-boots-and-equipment",
+        "best-gear-for-deer-stalking-and-game-shooting",
+        "hunting-outlet-clothes-on-sale-gear-clearance",
+        "shooting-clothing-sale-hunting-clearance",
+        "best-christmas-new-year-gifts-for-hunters"
+      ]
+    },
+    {
+      "code": "INTL",
+      "breadcrumbs": [
+        {
+          "name": "Hunting Clothing",
+          "nameEn": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "merino-wool-hunting-clothing",
+            "hunting-camo-clothes-camouflage",
+            "waterproof-hunting-clothes",
+            "mid-layers-hunting-apparel",
+            "best-warm-hot-weather-hunting-clothes-gear-pants-vests-jackets-t-shirts",
+            "summer-hunting-pants-hot-weather-gear",
+            "lightweight-hunting-pants-warm-weather-clothes",
+            "waterproof-gear-hunting-clothes",
+            "cold-weather-hunting-clothes-winter-gear",
+            "extreme-cold-weather-hunting-clothes-gear"
+          ],
+          "children": [
+            {
+              "name": "Hunting Jackets",
+              "nameEn": "Hunting Jackets",
+              "handle": "hunting-jacket-men",
+              "collections": [
+                "winter-hunting-jackets",
+                "hunting-rain-jackets-waterproof-shooting-clothing-packable-gear",
+                "waterproof-hunting-rain-jacket",
+                "down-hunting-jackets-puffy-vests",
+                "merino-wool-hunting-jacket",
+                "hunting-fleece-softshell-jacket",
+                "camo-mens-hunting-jacket",
+                "camo-rain-jacket-waterproof-hunting-apparel"
+              ]
+            },
+            {
+              "name": "Hunting Pants",
+              "nameEn": "Hunting Pants",
+              "handle": "hunting-pants-men-s-hunt-clothes",
+              "collections": [
+                "best-waterproof-insulated-hunting-pants-camo-bibs-cold-weather-overalls",
+                "winter-hunting-pants-cold-weather-gear",
+                "hunting-trousers",
+                "lightweight-waterproof-hunting-pants-best-clothes-men-women-youth",
+                "waterproof-hunting-pants-camo-rain-gear",
+                "upland-hunting-pants-brush-briar-proof-trousers-pheasant-game-birds",
+                "lightweight-hunting-pants-for-summer-hot-weather",
+                "men-s-camo-hunting-pants"
+              ]
+            },
+            {
+              "name": "Hunting Base Layers",
+              "nameEn": "Hunting Base Layers",
+              "handle": "mens-hunting-base-layers",
+              "collections": [
+                "best-merino-wool-hunting-base-layers-warmest-underwear-clothes-thermal-underlayers",
+                "hunting-base-layer-pants-bottoms-thermal-underwear-trousers-long-johns",
+                "hunting-long-johns-base-layer-bottoms",
+                "best-merino-wool-hunting-clothes-quality-base-layers-jackets-top-brand-gear-mens-womens"
+              ]
+            },
+            {
+              "name": "Hunting Shirts",
+              "nameEn": "Hunting Shirts",
+              "handle": "camo-shirts-hunting-t-shirts"
+            },
+            {
+              "name": "Hunting Hats",
+              "nameEn": "Hunting Hats",
+              "handle": "hunting-hats-caps"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Boots",
+          "nameEn": "Hunting Boots",
+          "handle": "men-s-hunting-boots-hunt-shoes",
+          "children": [
+            {
+              "name": "Waterproof Hunting Boots",
+              "nameEn": "Waterproof Hunting Boots",
+              "handle": "waterproof-hunting-boots"
+            },
+            {
+              "name": "Insulated Hunting Boots",
+              "nameEn": "Insulated Hunting Boots",
+              "handle": "cold-weather-hunting-boots-winter"
+            },
+            {
+              "name": "Lightweight Hunting Boots",
+              "nameEn": "Lightweight Hunting Boots",
+              "handle": "lightweight-hunting-boots"
+            },
+            {
+              "name": "Wide Hunting Boots",
+              "nameEn": "Wide Hunting Boots",
+              "handle": "extra-wide-hunting-boots-wide-hunt-footwear"
+            }
+          ]
+        },
+        {
+          "name": "Hunting Backpacks",
+          "nameEn": "Hunting Backpacks",
+          "handle": "hunting-backpacks-waterproof-camo-saddle-packs-summit-chairpack-alternatives-built-in-folding-chair"
+        },
+        {
+          "name": "Hunting Accessories",
+          "nameEn": "Hunting Accessories",
+          "handle": "best-hunting-equipment-quality-accessories-shotgun-rifle-pouch-cartridge-belts-stock-protector"
+        },
+        {
+          "name": "Gamewear 3D T-Shirts & Towels",
+          "nameEn": "Gamewear 3D T-Shirts & Towels",
+          "handle": "gamewear-wildlife-t-shirts-towels-elk-red-deer-roe-deer-wild-boar"
+        }
+      ],
+      "underHome": [
+        "new-hunting-gear-2026-explore-hillmans-best-clothes-boots-and-equipment",
+        "2025",
+        "best-gear-for-elk-deer-turkey-duck-hunting-season-dates-essentials",
+        "hunting-outlet-clothes-sale-sale-gear-clearance-discount-codes",
+        "camo-blow-out-50-off",
+        "best-christmas-new-year-gifts-for-hunters",
+        "all"
+      ]
+    },
+    {
+      "code": "DE",
+      "breadcrumbs": [
+        {
+          "name": "Jagdbekleidung",
+          "nameEn": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "jagd-lodenjacken-herren-jagdpullover-woll-jagdbekleidung",
+            "merino-jagdbekleidung",
+            "tarnbekleidung-jagd-tarnjacken-camouflage-jagdbekleidung",
+            "tarnbekleidung-jagd",
+            "jagdbekleidung-fur-extremes-kaltes-wetter-mittlere-schichten",
+            "jagdbekleidung-fur-heisses-wetter",
+            "outdoor-jagdbekleidung-sommer-jagdhosen-langarmshirts-jagd-t-shirts-damen-herren-hillman",
+            "jagdbekleidung-fur-warmes-wetter",
+            "regenbekleidung-jagdbekleidung",
+            "isolierte-jagdkleidung-fur-kaltes-wetter",
+            "jagdbekleidung-fur-extremes-kaltes-wetter",
+            "winter-jagdbekleidung-extrem-kaltes-wetter-tarnkleidung-jagd-damen-herren-hillman",
+            "jagd-heizwesten-heizjacken-beheizbare-hosen-beheizte-jagdbekleidung",
+            "beheizte-jagdbekleidung-jacken-hosen-westen"
+          ],
+          "children": [
+            {
+              "name": "Jagdjacken",
+              "nameEn": "Hunting Jackets",
+              "handle": "jagdjacken-herren-jagdbekleidung",
+              "collections": [
+                "ansitzjacken-winter-ansitzbekleidung",
+                "jagdjacken-winter-herren-jagd-winterjacken",
+                "winter-jagdjacken-warme-jacken-winterjacken-jagdmantel-tarnkleidung-jagd",
+                "wasserdichte-regenjacken-leichte-regen-jacken-regenmaentel-jagd",
+                "regenjacken-jagd-herren-wasserdichte-jagdjacken",
+                "ultraleichte-wasserdichte-herren-regenbekleidung-jagd-tarn-schiesskleidung-atmungsaktive-strapazierfaehige-damen-regenjacke-camouflage-regenmantel-regenhose",
+                "verpackbare-daunenjacken-jagd-leichte-uebergang-steppjacken-herren-damen-hillman",
+                "jagd-steppjacke-daunenjacke-warme-jagdbekleidung",
+                "faserpelzjacke-jagd-fleecejacke-hoodie",
+                "herren-polarfleece-kleidung-polar-fleece-hoodie-polarfleece-damen-jacke-softshelljacken-jagdjacken",
+                "tarnjacken-tarnkleidung-winter",
+                "tarnjacke-jagd-camouflage-jagdjacke"
+              ]
+            },
+            {
+              "name": "Jagdhosen",
+              "nameEn": "Hunting Pants",
+              "handle": "jagdhosen-herren-jagdbekleidung",
+              "collections": [
+                "ansitzhosen-ansitzbekleidung",
+                "winter-jagdhosen-herren-ansitzhosen-jagdbekleidung",
+                "regenhosen-jagd-wasserdichte-regenbekleidung-fuer-jaeger",
+                "wasserdichte-regenhose-jagd-dornenfeste-camouflage-jagdhose-damen-herren-hillman",
+                "sommer-jagdhosen-wasserabweisend-dornenschutzhose-jagdbekleidung",
+                "wasserabweichende-dornenfeste-sommer-jagdhosen-jagd-wildvoegel-damen-herren-hillman",
+                "jagd-tarnhosen-winter-latzhosen-camouflage-overall-jagdanzug-damen-herren-hillman"
+              ]
+            },
+            {
+              "name": "Thermounterwäsche für die Jagd",
+              "nameEn": "Hunting Base Layers",
+              "handle": "lange-winter-jagdbekleidung-warme-thermounterwaesche-zip-hoodie-merinowolle-damen-herren-hillman",
+              "collections": [
+                "thermounterwaesche-merino-wolle-herren-jagdbekleidung",
+                "oberteile-jagd-merino-unterwaesche-thermo-unterbekleidung",
+                "merino-unterteile-jagd-unterhosen-thermo-unterwasche-strumpfhosen",
+                "lange-unterhosen-herren-jagdbekleidung-unterwaesche",
+                "herren-jagdjacken-damen-oberteile-beschichtungen-unterwaesche-ausruestung"
+              ]
+            },
+            {
+              "name": "Jagdhemden & Jagd-T-Shirts",
+              "nameEn": "Hunting Shirts",
+              "handle": "jagdhemden-jagdpullover-jagd-shirts-fuer-herren",
+              "collections": [
+                "sportliche-jagd-t-shirts-bambus-baumwolle-merino-langarmshirt-herren-damen"
+              ]
+            },
+            {
+              "name": "Jagdhüte & Mützen",
+              "nameEn": "Hunting Hats",
+              "handle": "jagdhuete-caps-merinowolle-muetzen-kopfbedeckung"
+            }
+          ]
+        },
+        {
+          "name": "Jagdstiefel & Jagdschuhe",
+          "nameEn": "Hunting Boots",
+          "handle": "jagdstiefel-herren-jagdschuhe",
+          "children": [
+            {
+              "name": "Jagdstiefel für breite Füße",
+              "nameEn": "Wide Hunting Boots",
+              "handle": "jagdstiefel-fur-breite-fusse-weite-ee"
+            }
+          ]
+        },
+        {
+          "name": "Jagdrucksäcke",
+          "nameEn": "Hunting Backpacks",
+          "handle": "jagdrucksaecke-wasserdicht-camo-jaegerrucksack-sitz-cahirpack-jagdrucksack-stuhl"
+        },
+        {
+          "name": "Jagdzubehör",
+          "nameEn": "Hunting Accessories",
+          "handle": "beste-jagdausruestung-jagdzubehoer-jaeger-hochwertig-ausruestung-jagd-ausruestung-patronenetui-patronenguertel-testsieger-jagdmesser"
+        },
+        {
+          "name": "Gamewear 3D T-Shirts & Handtücher",
+          "nameEn": "Gamewear 3D T-Shirts & Towels",
+          "handle": "gamewear3d-wildtier-t-shirts-handtucher-elch-rotwild-reh-wildschwein"
+        },
+        {
+          "name": "Ausrüstung nach Jagdart",
+          "nameEn": "Hunting Gear by Pursuit",
+          "handle": null,
+          "collectionPagesOnly": true,
+          "collections": [
+            "ausrustung-kleidung-und-stiefel-fur-die-elchjagd",
+            "ausrustung-kleidung-und-stiefel-fur-die-hirschjagd",
+            "ausrustung-fur-die-truthahnjagd-tarnkleidung-stiefel",
+            "ausrustung-stiefel-und-bekleidung-fur-die-niederwildjagd",
+            "ausrustung-und-kleidung-fur-die-entenjagd",
+            "ausrustung-und-bekleidung-fur-die-bogenjagd"
+          ]
+        }
+      ],
+      "underHome": [
+        "neue-jagdausruestung-2026-hillman-beste-winter-jagdbekleidung-jagdstiefel-jagd-ausruestung-kaufen-tarnkleidung",
+        "beste-outdoor-ausruestung-camouflage-tarnkleidung-jagd-wildschweine-entenjagd-damen-herren-hillman",
+        "jagd-outlet-und-jagdbekleidung-sale-damen-herren-hillman",
+        "grosser-camo-sale-50-gunstiger",
+        "die-besten-weihnachts-und-neujahrsgeschenke-fur-jager"
+      ]
+    },
+    {
+      "code": "FR",
+      "breadcrumbs": [
+        {
+          "name": "Vêtements de chasse",
+          "nameEn": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "vetements-de-chasse-en-laine-merinos",
+            "meilleures-couches-intermediaires-de-chasse-vetements-isolants-les-plus-chauds-pour-le-froid-polaire-en-laine-merinos",
+            "vetements-et-equipements-de-chasse-pour-temps-chaud-et-tempere-pantalons-gilets-vestes-chemises-et-t-shirts",
+            "summer-autumn-1",
+            "summer-collection",
+            "vetements-de-pluie-de-chasse-ultra-legers-et-impermeables-vetements-de-chasse-camouflage-durables-et-impermeables",
+            "equipement-de-chasse-pour-grands-froids-vetements-dhiver-isolants-et-chauds",
+            "the-5wl-alpha-ultralight-hunting-collection"
+          ],
+          "children": [
+            {
+              "name": "Vestes de chasse",
+              "nameEn": "Hunting Jackets",
+              "handle": null,
+              "collections": [
+                "vestes-de-chasse-vetements-dhiver-et-manteaux-de-tir-pour-temps-froid",
+                "vestes-de-pluie-manteaux-vetements-de-chasse-impermeables-et-equipement-pliable",
+                "vestes-et-gilets-de-chasse-pliables-en-duvet-doie-doudounes-pour-hommes-et-femmes",
+                "vestes-hauts-et-sous-vetements-de-chasse-en-laine-merinos-equipement-surpassant-toutes-les-marques-de-vetements-de-qualite",
+                "vetements-en-polaire-et-vestes-de-chasse-softshell",
+                "vestes-et-hauts-camouflage-de-chasse-vetements-camouflage-et-impermeables-pour-hommes-et-femmes"
+              ]
+            },
+            {
+              "name": "Pantalons de chasse",
+              "nameEn": "Hunting Pants",
+              "handle": null,
+              "collections": [
+                "pantalons-de-chasse-impermeables-et-isoles-salopettes-camouflage-et-salopettes-pour-temps-froid",
+                "pantalon-de-chasse-impermeable-ultra-leger-vetements-pour-hommes-et-femmes-hillman-de-premier-ordre",
+                "pantalon-de-chasse-upland-pantalon-resistant-aux-broussailles-et-aux-bruyeres-pour-faisans-et-gibiers-a-plumes",
+                "pantalons-salopettes-et-salopettes-de-chasse-camouflage-meilleures-marques-de-motifs-camouflage"
+              ]
+            },
+            {
+              "name": "Sous-vêtements thermiques de chasse",
+              "nameEn": "Hunting Base Layers",
+              "handle": "sous-vetements-de-chasse-en-laine-merinos-sous-vetements-les-plus-chauds-sous-couches-thermiques",
+              "collections": [
+                "calecons-longs-homme-chasse-sous-vetements-thermiques",
+                "pantalons-de-base-en-laine-merinos-pantalons-de-chasse-sous-vetements-thermiques-et-calecons-longs"
+              ]
+            },
+            {
+              "name": "T-shirts et chemises de chasse",
+              "nameEn": "Hunting Shirts",
+              "handle": "chemises-de-chasse-t-shirts-camouflage-sous-vetements-en-laine-merinos-sous-vetements-thermiques-hauts-camouflage"
+            }
+          ]
+        },
+        {
+          "name": "Chaussures de chasse",
+          "nameEn": "Hunting Boots",
+          "handle": "chaussures-de-chasse-bottes-vente",
+          "collections": ["chaussures-de-chasse"],
+          "children": [
+            {
+              "name": "Chaussures de chasse larges",
+              "nameEn": "Wide Hunting Boots",
+              "handle": "bottes-et-chaussures-de-chasse-larges-ee"
+            }
+          ]
+        },
+        {
+          "name": "Sacs à dos de chasse",
+          "nameEn": "Hunting Backpacks",
+          "handle": "sacs-a-dos-de-chasse-sacoches-de-selle-camouflage-impermeables-alternatives-aux-sacs-a-dos-summit-avec-chaises-integrees-ou-pliantes"
+        },
+        {
+          "name": "Accessoires de chasse",
+          "nameEn": "Hunting Accessories",
+          "handle": "equipement-de-chasse-et-accessoires-de-qualite-etuis-pour-fusils-et-carabines-cartouchieres-equipement-essentiel"
+        },
+        {
+          "name": "T-shirts et serviettes Gamewear 3D",
+          "nameEn": "Gamewear 3D T-Shirts & Towels",
+          "handle": "t-shirts-et-serviettes-gamewear-3d-faune-sauvage-elan-cerf-elaphe-chevreuil-et-sanglier"
+        }
+      ],
+      "underHome": [
+        "2026",
+        "nouveaux-equipements-de-chasse-2025-decouvrez-les-vetements-bottes-et-equipements-hillman",
+        "bestsellers-2019",
+        "le-meilleur-de-la-saison-equipement-essentiel-pour-la-chasse-a-lelan-au-cerf-au-chevreuil-au-sanglier-a-la-dinde-et-au-canard",
+        "magasins-de-chasse-vetements-en-solde-et-liquidation-dequipement",
+        "bonnes-affaires-chasse",
+        "liquidation-camouflage-50-de-reduction",
+        "m",
+        "xl",
+        "3xl",
+        "4xl",
+        "les-meilleurs-cadeaux-de-noel-et-du-nouvel-an-pour-les-chasseurs",
+        "main-related"
+      ]
+    },
+    {
+      "code": "RO",
+      "breadcrumbs": [
+        {
+          "name": "Îmbrăcăminte de vânătoare",
+          "nameEn": "Hunting Clothing",
+          "handle": null,
+          "collections": [
+            "merino",
+            "imbracaminte-de-vanatoare-din-lana-merinos",
+            "merino-wool-hunting-jackets-tops-base-layers-gear-surpassing-all-quality-clothing-brands",
+            "haine-vanatoare-lana-merino-cel-mai-bun-strat-intermediar-de-izolare",
+            "cele-mai-bune-haine-vanatoare-vreme-calda-pantaloni-geci-jachete-bluze-tricouri",
+            "haine-vanatoare-impermeabile-imbracaminte-rezistente-apa-camuflaj",
+            "extreme-cold-weather-hunting-gear-warmest-insulated-winter-clothes",
+            "the-5wl-alpha-ultralight-hunting-collection"
+          ],
+          "children": [
+            {
+              "name": "Geci de vânătoare",
+              "nameEn": "Hunting Jackets",
+              "handle": null,
+              "collections": [
+                "geaca-vanatoare-iarna-geci-barbati",
+                "geci-vanatoare-puf-gasca-usor-de-impachetat-veste-puffy-barbati-femei",
+                "haine-polar-fleece-si-geci-vanatoare-softshell",
+                "jachete-și-topuri-camuflaj-pentru-vanatoare-imbracaminte-camuflata-impermeabila-pentru-barbați-și-femei"
+              ]
+            },
+            {
+              "name": "Pantaloni de vânătoare",
+              "nameEn": "Hunting Pants",
+              "handle": null,
+              "collections": [
+                "waterproof-insulated-hunting-pants-camo-bibs-cold-weather-overalls",
+                "pantaloni-vanatoare-impermeabili-ultra-usori-haine-top-barbati-femei-hillman",
+                "pantaloni-pentru-vanatoare-in-teren-deschis-pantaloni-rezistenți-la-tufișuri-și-spini-pentru-fazani-și-pasari-de-vanat",
+                "pantaloni-salopete-și-combinezoane-camuflaj-pentru-vanatoare-cel-mai-bun-brand-de-modele-camuflate"
+              ]
+            },
+            {
+              "name": "Lenjerie termică de vânătoare",
+              "nameEn": "Hunting Base Layers",
+              "handle": null,
+              "collections": [
+                "pantaloni-strat-de-baza-vanatoare-lenjerie-termica-colanti-lungi",
+                "colanti-lana-merinos-barbati-vanatoare"
+              ]
+            },
+            {
+              "name": "Bluze și tricouri de vânătoare",
+              "nameEn": "Hunting Shirts",
+              "handle": "cele-mai-bune-bluze-vanatoare-tricouri-camo-straturi-de-baza-de-camuflaj-hillman",
+              "collections": ["dgt-collection"]
+            }
+          ]
+        },
+        {
+          "name": "Încălțăminte de vânătoare",
+          "nameEn": "Hunting Boots",
+          "handle": "ghete-și-incalțaminte-de-vanatoare-pentru-barbați-și-femei-cei-mai-buni-bocanci-de-vanatoare",
+          "collections": ["footwear"],
+          "children": [
+            {
+              "name": "Bocanci de vânătoare impermeabili",
+              "nameEn": "Waterproof Hunting Boots",
+              "handle": "bocanci-vanatoare-ghete"
+            },
+            {
+              "name": "Bocanci de vânătoare pentru picior lat",
+              "nameEn": "Wide Hunting Boots",
+              "handle": "bocanci-de-vanatoare-pentru-picior-lat-ee"
+            }
+          ]
+        },
+        {
+          "name": "Rucsacuri de vânătoare",
+          "nameEn": "Hunting Backpacks",
+          "handle": "hunting-backpacks-waterproof-camo-saddle-packs-summit-chairpack-alternatives-with-built-in-or-folding-chair-solutions"
+        },
+        {
+          "name": "Accesorii de vânătoare",
+          "nameEn": "Hunting Accessories",
+          "handle": "cel-mai-bun-echipament-vanatoare-accesorii-calitate-husa-geanta-cartusiera-pentru-pusca-carabina"
+        },
+        {
+          "name": "Tricouri și prosoape Gamewear 3D",
+          "nameEn": "Gamewear 3D T-Shirts & Towels",
+          "handle": "haine-game-tricouri-vanatoare-fauna-salbatica-prosoape-cerb-caprioara-mistret"
+        }
+      ],
+      "underHome": [
+        "nou-echipament-vanatoare-2026-descopera-hainele-bocancii-si-accesoriile-hillman",
+        "seasons-best-essential-gear-for-elk-deer-roe-wild-boar-turkey-duck-hunting",
+        "outlet-de-vanatoare-haine-la-reducere-și-lichidare-de-echipamente",
+        "vanzare-finala-de-camuflaj-reducere-de-50",
+        "cele-mai-bune-cadouri-de-craciun-și-anul-nou-pentru-vanatori"
+      ]
+    }
+  ]
+}

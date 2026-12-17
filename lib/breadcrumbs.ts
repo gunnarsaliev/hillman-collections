@@ -1,0 +1,52 @@
+import type {
+  BreadcrumbSummary,
+  StoreLanguage,
+  StoreSummary,
+} from "@/lib/categories"
+
+const HOME: Record<StoreLanguage, string> = {
+  en: "Home",
+  de: "Startseite",
+  fr: "Accueil",
+  ro: "Acasă",
+  bg: "Начало",
+}
+
+/** The trail of a breadcrumb, e.g. Home, Hunting Clothing, Hunting Jackets. */
+export const trailOf = (
+  breadcrumb: BreadcrumbSummary,
+  parent: BreadcrumbSummary | null,
+  language: StoreLanguage
+) => [HOME[language], ...(parent ? [parent.name] : []), breadcrumb.name]
+
+/** The trail of every collection with a place in the breadcrumbs, by its `docId`. */
+export function trailsByCollection(stores: StoreSummary[]) {
+  const trails = new Map<number, string[]>()
+  const add = (
+    b: BreadcrumbSummary,
+    parent: BreadcrumbSummary | null,
+    language: StoreLanguage
+  ) => {
+    const trail = trailOf(b, parent, language)
+    if (b.collection) trails.set(b.collection.docId, trail)
+    b.placed.forEach((c) => trails.set(c.docId, trail))
+    b.children.forEach((child) => add(child, b, language))
+  }
+  for (const store of stores) {
+    store.breadcrumbs.forEach((b) => add(b, null, store.language))
+    store.underHome.forEach((c) => trails.set(c.docId, [HOME[store.language]]))
+  }
+  return trails
+}
+
+/** Tree id of a store in the breadcrumbs view; its code is taken by the category tree. */
+export const breadcrumbRootId = (store: Pick<StoreSummary, "code">) =>
+  `breadcrumbs:${store.code}`
+
+/** Tree ids of the groups of collections in the breadcrumbs view. */
+export const placedGroupId = (b: Pick<BreadcrumbSummary, "id">) =>
+  `${b.id}:placed`
+export const underHomeId = (store: Pick<StoreSummary, "code">) =>
+  `${breadcrumbRootId(store)}:home`
+export const unplacedId = (store: Pick<StoreSummary, "code">) =>
+  `${breadcrumbRootId(store)}:unplaced`

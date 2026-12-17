@@ -12,7 +12,7 @@ export const mcp = mcpPlugin({
     "shopify-collections": {
       enabled: { find: true, create: true, update: true },
       description:
-        "Shopify collections of all Hillman stores. Each belongs to one store and one category; change `category` to move it.",
+        "Shopify collections of all Hillman stores. Each belongs to one store and one category; change `category` to move it. `status` tells whether it is active in the Online Store; empty means not known. `breadcrumb` is the breadcrumb its page is shown under, or `underHome` if it fits none; leave both empty if a breadcrumb links to it.",
     },
     categories: {
       enabled: { find: true, create: true, update: true },
@@ -23,6 +23,11 @@ export const mcp = mcpPlugin({
       enabled: { find: true, create: true, update: true },
       description:
         "Top-level categories. Each belongs to one store. `name` is in the store's language, `nameEn` is the English name.",
+    },
+    breadcrumbs: {
+      enabled: { find: true, create: true, update: true },
+      description:
+        "Breadcrumb trails of each store, at most two levels (`parent`). Separate from the categories. `collection` is the Shopify collection a level links to; empty means that collection doesn't exist yet. Other collections are placed under a breadcrumb with their own `breadcrumb` field. `collectionPagesOnly` means it is never part of a product's trail. Never use sale, seasonal or camo-pattern collections.",
     },
     stores: {
       enabled: { find: true, update: true },

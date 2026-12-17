@@ -4,6 +4,8 @@ import * as React from "react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import {
+  Check,
+  ChevronRight,
   ChevronsDownUp,
   ChevronsUpDown,
   List,
@@ -12,13 +14,27 @@ import {
   X,
 } from "lucide-react"
 
+import { BreadcrumbTree, Trail } from "@/components/breadcrumb-tree"
 import { CategoryEditor, ItemMenu } from "@/components/category-editor"
 import { EnglishTooltip } from "@/components/english-tooltip"
 import { StoreBadge } from "@/components/store-badge"
 import { Button } from "@/components/ui/button"
 import { Tree, TreeFile, TreeFolder } from "@/components/ui/file-tree"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import type { StoreCode, StoreSummary } from "@/lib/categories"
+import {
+  breadcrumbRootId,
+  placedGroupId,
+  trailsByCollection,
+  underHomeId,
+  unplacedId,
+} from "@/lib/breadcrumbs"
+import type {
+  BreadcrumbCollection,
+  BreadcrumbSummary,
+  CollectionSummary,
+  StoreCode,
+  StoreSummary,
+} from "@/lib/categories"
 import { cn } from "@/lib/utils"
 
 const CategoryGraph = dynamic(
@@ -41,6 +57,31 @@ function Count({ n }: { n: number }) {
   )
 }
 
+const VIEWS = [
+  { id: "list", label: "List", icon: List },
+  { id: "graph", label: "Graph", icon: Network },
+  { id: "breadcrumbs", label: "Breadcrumbs", icon: ChevronRight },
+] as const
+
+const STATUSES = [
+  { id: "active", label: "Active" },
+  { id: "inactive", label: "Inactive" },
+  { id: "all", label: "All" },
+] as const
+
+/** Tree ids of everything that can be opened in the breadcrumbs view. */
+const breadcrumbIds = (stores: StoreSummary[]) =>
+  stores.flatMap((store) => [
+    breadcrumbRootId(store),
+    underHomeId(store),
+    unplacedId(store),
+    ...store.breadcrumbs.flatMap((b) => [
+      b.id,
+      placedGroupId(b),
+      ...b.children.map((child) => child.id),
+    ]),
+  ])
+
 type Props = {
   stores: StoreSummary[]
   totalCollections: number
@@ -58,13 +99,22 @@ export function CategoryExplorer({
   const [activeStores, setActiveStores] = React.useState<Set<StoreCode>>(
     () => new Set(stores.map((s) => s.code))
   )
-  const [view, setView] = React.useState<"list" | "graph">("list")
+  const [view, setView] = React.useState<(typeof VIEWS)[number]["id"]>("list")
   const [open, setOpen] = React.useState<Set<string>>(() => new Set())
+  /** "active" also shows collections whose status is not known. */
+  const [status, setStatus] =
+    React.useState<(typeof STATUSES)[number]["id"]>("active")
+  /** Show only collections with a place in the breadcrumbs. */
+  const [onlyBreadcrumbs, setOnlyBreadcrumbs] = React.useState(false)
+  const trails = React.useMemo(() => trailsByCollection(stores), [stores])
 
   const q = query.trim().toLowerCase()
 
   // Apply store + text filters; a search keeps only the branches that match.
   const filtered = React.useMemo(() => {
+    const filtering = q !== "" || onlyBreadcrumbs || status === "inactive"
+    const statusMatches = (c: CollectionSummary) =>
+      status === "all" || c.inactive === (status === "inactive")
     return stores
       .filter((store) => activeStores.has(store.code))
       .map((store) => {
@@ -81,9 +131,11 @@ export function CategoryExplorer({
                 sub.nameEn.toLowerCase().includes(q)
               for (const c of sub.collections) {
                 if (
-                  subMatches ||
-                  c.title.toLowerCase().includes(q) ||
-                  c.handle.toLowerCase().includes(q)
+                  statusMatches(c) &&
+                  (!onlyBreadcrumbs || trails.has(c.docId)) &&
+                  (subMatches ||
+                    c.title.toLowerCase().includes(q) ||
+                    c.handle.toLowerCase().includes(q))
                 )
                   visible.add(c.id)
               }
@@ -91,25 +143,79 @@ export function CategoryExplorer({
             const subcategories = cat.subcategories
               .map((sub) => ({
                 ...sub,
-                collections: sub.collections.filter((c) => visible.has(c.id)),
+                // Keep new categories in view, but not ones emptied by the status filter.
+                isNew: sub.collections.length === 0,
+                collections: sub.collections.filter(
+                  (c) =>
+                    visible.has(c.id) &&
+                    // Here, "All …" doesn't repeat the other categories.
+                    (!onlyBreadcrumbs || c.categoryId === sub.docId)
+                ),
               }))
               .filter(
                 (sub) =>
-                  catMatches ||
                   sub.collections.length > 0 ||
-                  sub.name.toLowerCase().includes(q) ||
-                  sub.nameEn.toLowerCase().includes(q)
+                  (sub.isNew &&
+                    !onlyBreadcrumbs &&
+                    status !== "inactive" &&
+                    (catMatches ||
+                      sub.name.toLowerCase().includes(q) ||
+                      sub.nameEn.toLowerCase().includes(q)))
               )
             // The "All …" entry repeats the others, so count distinct collections.
             const count = visible.size
-            return { ...cat, subcategories, count }
+            const isNew = cat.subcategories.length === 0
+            return { ...cat, subcategories, count, isNew }
           })
-          .filter((cat) => q === "" || cat.subcategories.length > 0)
+          .filter(
+            (cat) => cat.subcategories.length > 0 || (cat.isNew && !filtering)
+          )
         const count = categories.reduce((n, c) => n + c.count, 0)
         return { ...store, categories, count }
       })
-      .filter((store) => q === "" || store.categories.length > 0)
+      .filter((store) => !filtering || store.categories.length > 0)
+  }, [stores, activeStores, q, onlyBreadcrumbs, trails, status])
+
+  // The breadcrumbs view: a match keeps the levels above it and everything below it.
+  const breadcrumbStores = React.useMemo(() => {
+    if (q === "") return stores.filter((store) => activeStores.has(store.code))
+    const has = (...texts: (string | undefined)[]) =>
+      texts.some((text) => text?.toLowerCase().includes(q))
+    const matching = (items: BreadcrumbCollection[]) =>
+      items.filter((c) => has(c.title, c.handle))
+    const search = (b: BreadcrumbSummary): BreadcrumbSummary[] => {
+      if (has(b.name, b.nameEn, b.collection?.title, b.collection?.handle))
+        return [b]
+      const children = b.children.flatMap(search)
+      const placed = matching(b.placed)
+      return children.length + placed.length > 0
+        ? [{ ...b, children, placed }]
+        : []
+    }
+    return stores
+      .filter((store) => activeStores.has(store.code))
+      .map((store) => ({
+        ...store,
+        breadcrumbs: store.breadcrumbs.flatMap(search),
+        underHome: matching(store.underHome),
+        // Only listed for stores that have breadcrumbs.
+        unplaced: store.breadcrumbs.length > 0 ? matching(store.unplaced) : [],
+      }))
+      .filter(
+        (store) =>
+          store.breadcrumbs.length +
+            store.underHome.length +
+            store.unplaced.length >
+          0
+      )
   }, [stores, activeStores, q])
+  const visibleBreadcrumbs = breadcrumbStores
+    .flatMap((s) => s.breadcrumbs)
+    .flatMap((b) => [b, ...b.children])
+  const missing = visibleBreadcrumbs.filter((b) => !b.collection).length
+  const inactive = visibleBreadcrumbs.filter(
+    (b) => b.collection?.inactive
+  ).length
 
   const visibleCount = filtered.reduce((n, c) => n + c.count, 0)
   const searching = q !== ""
@@ -138,7 +244,20 @@ export function CategoryExplorer({
   const reveal = (path: string[]) => {
     // A search could hide what was just added.
     setQuery("")
+    if (view !== "breadcrumbs") {
+      setOnlyBreadcrumbs(false)
+      if (status === "inactive") setStatus("active")
+    }
     setOpen((prev) => new Set([...prev, ...path]))
+  }
+
+  const toggleOnlyBreadcrumbs = () => {
+    setOnlyBreadcrumbs(!onlyBreadcrumbs)
+    if (onlyBreadcrumbs) return
+    // Start collapsed, but leave the breadcrumbs view as it is.
+    setOpen(
+      (prev) => new Set(breadcrumbIds(stores).filter((id) => prev.has(id)))
+    )
   }
 
   const toggleStore = (code: StoreCode) =>
@@ -153,7 +272,7 @@ export function CategoryExplorer({
     <CategoryEditor stores={stores} canEdit={canEdit} onAdded={reveal}>
       <TooltipProvider delay={300}>
         <div className="flex flex-col gap-4">
-          <header className="flex items-start justify-between gap-4">
+          <header className="flex flex-col items-start justify-between gap-4 sm:flex-row">
             <div className="flex flex-col gap-1">
               <h1 className="text-xl font-semibold tracking-tight">
                 Hillman Shopify collections
@@ -181,26 +300,23 @@ export function CategoryExplorer({
               aria-label="View"
               className="inline-flex shrink-0 rounded-lg border p-0.5"
             >
-              {(["list", "graph"] as const).map((v) => {
-                const Icon = v === "list" ? List : Network
-                return (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setView(v)}
-                    aria-pressed={view === v}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-                      view === v
-                        ? "bg-foreground text-background"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    <Icon className="size-3.5" />
-                    {v === "list" ? "List" : "Graph"}
-                  </button>
-                )
-              })}
+              {VIEWS.map(({ id: v, label, icon: Icon }) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setView(v)}
+                  aria-pressed={view === v}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                    view === v
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <Icon className="size-3.5" />
+                  {label}
+                </button>
+              ))}
             </div>
           </header>
 
@@ -262,10 +378,47 @@ export function CategoryExplorer({
                 </button>
               )}
             </label>
+            {view !== "breadcrumbs" && (
+              <div
+                role="group"
+                aria-label="Online Store status"
+                className="inline-flex shrink-0 rounded-lg border p-0.5"
+              >
+                {STATUSES.map(({ id, label }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setStatus(id)}
+                    aria-pressed={status === id}
+                    className={cn(
+                      "rounded-md px-2 py-0.5 text-xs font-medium transition-colors",
+                      status === id
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {view !== "breadcrumbs" && (
+              <Button
+                variant={onlyBreadcrumbs ? "default" : "outline"}
+                size="sm"
+                aria-pressed={onlyBreadcrumbs}
+                title="Show only collections with a place in the breadcrumbs"
+                onClick={toggleOnlyBreadcrumbs}
+              >
+                {onlyBreadcrumbs && <Check />} In breadcrumbs
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setOpen(new Set(allIds))}
+              onClick={() =>
+                setOpen(new Set([...allIds, ...breadcrumbIds(stores)]))
+              }
             >
               <ChevronsUpDown /> Expand all
             </Button>
@@ -279,19 +432,41 @@ export function CategoryExplorer({
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Showing {visibleCount} of {totalCollections} collections
+            {view === "breadcrumbs" ? (
+              <>
+                {visibleBreadcrumbs.length} breadcrumbs
+                {missing > 0 && `, ${missing} without a collection`}
+                {inactive > 0 && `, ${inactive} with an inactive collection`}
+              </>
+            ) : (
+              <>
+                Showing {visibleCount} of {totalCollections} collections
+              </>
+            )}
           </p>
 
           {/* The graph needs room for five columns, so it breaks out of the page width. */}
           <div
             className={cn(
               "rounded-xl border",
-              view === "list"
+              view !== "graph"
                 ? "p-2"
                 : "relative left-1/2 w-[calc(100vw-3rem)] -translate-x-1/2 overflow-hidden"
             )}
           >
-            {filtered.length === 0 ? (
+            {view === "breadcrumbs" ? (
+              breadcrumbStores.length === 0 ? (
+                <p className="p-6 text-center text-sm text-muted-foreground">
+                  No breadcrumbs match.
+                </p>
+              ) : (
+                <BreadcrumbTree
+                  stores={breadcrumbStores}
+                  isOpen={isOpen}
+                  onToggle={toggle}
+                />
+              )
+            ) : filtered.length === 0 ? (
               <p className="p-6 text-center text-sm text-muted-foreground">
                 No collections match.
               </p>
@@ -300,7 +475,7 @@ export function CategoryExplorer({
                 stores={filtered}
                 isOpen={isOpen}
                 onToggle={toggle}
-                resetKey={`${q}|${[...activeStores].sort().join()}`}
+                resetKey={`${q}|${[...activeStores].sort().join()}|${onlyBreadcrumbs}|${status}`}
               />
             ) : (
               <Tree>
@@ -373,12 +548,19 @@ export function CategoryExplorer({
                             )}
                             {sub.collections.map((c) => (
                               <TreeFile key={c.id} level={3}>
-                                <span
-                                  className="min-w-0 flex-1 truncate"
-                                  title={c.title}
-                                >
-                                  {c.title}
+                                <span className="flex min-w-0 flex-1 flex-col">
+                                  <span className="truncate" title={c.title}>
+                                    {c.title}
+                                  </span>
+                                  {onlyBreadcrumbs && (
+                                    <Trail items={trails.get(c.docId) ?? []} />
+                                  )}
                                 </span>
+                                {c.inactive && (
+                                  <span className="shrink-0 rounded-full border px-1.5 text-[11px] text-muted-foreground">
+                                    Inactive
+                                  </span>
+                                )}
                                 <span
                                   className="hidden max-w-64 truncate font-mono text-[11px] text-muted-foreground md:inline"
                                   title={c.handle}

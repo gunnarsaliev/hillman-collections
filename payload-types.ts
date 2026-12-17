@@ -71,6 +71,7 @@ export interface Config {
     'shopify-collections': ShopifyCollection;
     categories: Category;
     'main-categories': MainCategory;
+    breadcrumbs: Breadcrumb;
     stores: Store;
     users: User;
     'payload-mcp-api-keys': PayloadMcpApiKey;
@@ -91,6 +92,7 @@ export interface Config {
     'shopify-collections': ShopifyCollectionsSelect<false> | ShopifyCollectionsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     'main-categories': MainCategoriesSelect<false> | MainCategoriesSelect<true>;
+    breadcrumbs: BreadcrumbsSelect<false> | BreadcrumbsSelect<true>;
     stores: StoresSelect<false> | StoresSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
@@ -161,7 +163,19 @@ export interface ShopifyCollection {
   handle: string;
   store: number | Store;
   category: number | Category;
+  /**
+   * The breadcrumb this collection page is shown under. Leave empty if a breadcrumb links to the collection itself.
+   */
+  breadcrumb?: (number | null) | Breadcrumb;
+  /**
+   * For pages that fit no breadcrumb, such as best sellers or sales.
+   */
+  underHome?: boolean | null;
   description?: string | null;
+  /**
+   * As in Shopify. Empty means not known yet.
+   */
+  status?: ('active' | 'inactive') | null;
   /**
    * e.g. gid://shopify/Collection/123
    */
@@ -235,6 +249,34 @@ export interface MainCategory {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "breadcrumbs".
+ */
+export interface Breadcrumb {
+  id: number;
+  /**
+   * In the language of the store. Use a descriptive name such as “Hunting Jackets”.
+   */
+  name: string;
+  nameEn?: string | null;
+  store: number | Store;
+  /**
+   * Leave empty for the first level after Home.
+   */
+  parent?: (number | null) | Breadcrumb;
+  /**
+   * The collection it links to. Leave empty if it doesn't exist in Shopify yet. Don't use seasonal or sale collections.
+   */
+  collection?: (number | null) | ShopifyCollection;
+  /**
+   * Never used in the trail of a product, e.g. because its pages mix product types.
+   */
+  collectionPagesOnly?: boolean | null;
+  order: number;
   updatedAt: string;
   createdAt: string;
 }
@@ -326,6 +368,20 @@ export interface PayloadMcpApiKey {
      */
     update?: boolean | null;
   };
+  breadcrumbs?: {
+    /**
+     * Allow clients to find breadcrumbs.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create breadcrumbs.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update breadcrumbs.
+     */
+    update?: boolean | null;
+  };
   stores?: {
     /**
      * Allow clients to find stores.
@@ -379,6 +435,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'main-categories';
         value: number | MainCategory;
+      } | null)
+    | ({
+        relationTo: 'breadcrumbs';
+        value: number | Breadcrumb;
       } | null)
     | ({
         relationTo: 'stores';
@@ -453,7 +513,10 @@ export interface ShopifyCollectionsSelect<T extends boolean = true> {
   handle?: T;
   store?: T;
   category?: T;
+  breadcrumb?: T;
+  underHome?: T;
   description?: T;
+  status?: T;
   shopifyId?: T;
   productCount?: T;
   shopifyUpdatedAt?: T;
@@ -486,6 +549,21 @@ export interface MainCategoriesSelect<T extends boolean = true> {
   store?: T;
   order?: T;
   categories?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "breadcrumbs_select".
+ */
+export interface BreadcrumbsSelect<T extends boolean = true> {
+  name?: T;
+  nameEn?: T;
+  store?: T;
+  parent?: T;
+  collection?: T;
+  collectionPagesOnly?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -547,6 +625,13 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         update?: T;
       };
   mainCategories?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+      };
+  breadcrumbs?:
     | T
     | {
         find?: T;

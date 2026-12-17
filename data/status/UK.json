@@ -1,0 +1,692 @@
+[
+  {
+    "Collection title": "Shirts & T-shirts",
+    "Collection ID": "gid://shopify/Collection/414040981718",
+    "Handle": "shirts-t-shirts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "ACCESSORIES ▸ ALL",
+    "Collection ID": "gid://shopify/Collection/414041014486",
+    "Handle": "all-accessories",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ Short Sleeve T-Shirts Europe DGT",
+    "Collection ID": "gid://shopify/Collection/414041047254",
+    "Handle": "wildlife-shirt",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "ACCESSORIES ▸ Cartridge Holders",
+    "Collection ID": "gid://shopify/Collection/414041145558",
+    "Handle": "cartridge-pouches",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ T-Shirts America ▸ All",
+    "Collection ID": "gid://shopify/Collection/414041243862",
+    "Handle": "gamewear-3d-t-shirts-america-all",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Cartridge Belts",
+    "Collection ID": "gid://shopify/Collection/414041342166",
+    "Handle": "cartridge-belts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Trousers & Shorts",
+    "Collection ID": "gid://shopify/Collection/414041407702",
+    "Handle": "hunting-pants",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Merino",
+    "Collection ID": "gid://shopify/Collection/414041440470",
+    "Handle": "merino",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "WINTER GEAR ▸ Jackets and Vests",
+    "Collection ID": "gid://shopify/Collection/414041506006",
+    "Handle": "w-jackets-and-vests",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "WINTER GEAR ▸ Base Layers",
+    "Collection ID": "gid://shopify/Collection/414041571542",
+    "Handle": "base-layers",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Winter",
+    "Collection ID": "gid://shopify/Collection/414041669846",
+    "Handle": "winter",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Raincover",
+    "Collection ID": "gid://shopify/Collection/414041735382",
+    "Handle": "raincover",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "WINTER GEAR ▸ Pants",
+    "Collection ID": "gid://shopify/Collection/414041800918",
+    "Handle": "w-pants",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Jackets & Vests",
+    "Collection ID": "gid://shopify/Collection/414041833686",
+    "Handle": "jackets-coats",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Safety Gear",
+    "Collection ID": "gid://shopify/Collection/414041866454",
+    "Handle": "safety-gear",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "GAMEWEAR 3D ▸ Towels ▸ All",
+    "Collection ID": "gid://shopify/Collection/414041899222",
+    "Handle": "gamewear-3d-towels-all",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Latest Innovations",
+    "Collection ID": "gid://shopify/Collection/414041931990",
+    "Handle": "2025",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "WINTER GEAR ▸ Safety Gear",
+    "Collection ID": "gid://shopify/Collection/414042063062",
+    "Handle": "safety-gear-w",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Bestsellers 2019",
+    "Collection ID": "gid://shopify/Collection/414042095830",
+    "Handle": "bestsellers-2019",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Waterproof Jackets",
+    "Collection ID": "gid://shopify/Collection/414042128598",
+    "Handle": "waterproof-jackets",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Summer | Autumn ▸ Jackets and Vests",
+    "Collection ID": "gid://shopify/Collection/414042161366",
+    "Handle": "s-jackets-and-vests",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Towels",
+    "Collection ID": "gid://shopify/Collection/414042194134",
+    "Handle": "towels",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ T-Shirts Europe ▸ All",
+    "Collection ID": "gid://shopify/Collection/414042226902",
+    "Handle": "gamewear-3d-t-shirts-europe-all",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Spring | Autumn ▸ ALL",
+    "Collection ID": "gid://shopify/Collection/414042259670",
+    "Handle": "spring-autumn-1",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Base Layers",
+    "Collection ID": "gid://shopify/Collection/414042292438",
+    "Handle": "s-base-layers",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "All",
+    "Collection ID": "gid://shopify/Collection/414042423510",
+    "Handle": "all",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Best Sellers",
+    "Collection ID": "gid://shopify/Collection/414042456278",
+    "Handle": "best-sellers-1",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Long Sleeve T-Shirts",
+    "Collection ID": "gid://shopify/Collection/414042489046",
+    "Handle": "long-sleeve-t-shirts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "WINTER GEAR ▸ Headwear",
+    "Collection ID": "gid://shopify/Collection/414042554582",
+    "Handle": "w-headwear",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "SUMMER | AUTUMN ▸ Safety",
+    "Collection ID": "gid://shopify/Collection/414042587350",
+    "Handle": "s-safety",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "T-shirt",
+    "Collection ID": "gid://shopify/Collection/414042652886",
+    "Handle": "t-shirt",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Summer | Autumn ▸ Pants",
+    "Collection ID": "gid://shopify/Collection/414042816726",
+    "Handle": "s-pants",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Hunting Gear",
+    "Collection ID": "gid://shopify/Collection/414043078870",
+    "Handle": "hunting-gear",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "ACCESSORIES ▸ Backpacks",
+    "Collection ID": "gid://shopify/Collection/414043111638",
+    "Handle": "backpacks",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Cartridge Belts And Pouches",
+    "Collection ID": "gid://shopify/Collection/414043177174",
+    "Handle": "cartridge-belts-and-pouches",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Waterproof Pants",
+    "Collection ID": "gid://shopify/Collection/414043209942",
+    "Handle": "waterproof-pants",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Footwear Collection",
+    "Collection ID": "gid://shopify/Collection/414043308246",
+    "Handle": "footwear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Short Sleeve T-Shirts",
+    "Collection ID": "gid://shopify/Collection/414043341014",
+    "Handle": "short-sleeve-t-shirts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "European Wildlife",
+    "Collection ID": "gid://shopify/Collection/414043406550",
+    "Handle": "european-wildlife",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Towel",
+    "Collection ID": "gid://shopify/Collection/414043439318",
+    "Handle": "towel",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Clearance",
+    "Collection ID": "gid://shopify/Collection/414043472086",
+    "Handle": "allsizes",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "All Base Layers",
+    "Collection ID": "gid://shopify/Collection/414043504854",
+    "Handle": "all-base-layers",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Pants",
+    "Collection ID": "gid://shopify/Collection/414043635926",
+    "Handle": "pants",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Winter Gear ▸ ALL",
+    "Collection ID": "gid://shopify/Collection/414043734230",
+    "Handle": "all-winter-gear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "shirts",
+    "Collection ID": "gid://shopify/Collection/414044651734",
+    "Handle": "shirts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "DGT Hunting T-shirts",
+    "Collection ID": "gid://shopify/Collection/414044750038",
+    "Handle": "dgt-shirts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "SUMMER | AUTUMN ▸ BASE LAYERS",
+    "Collection ID": "gid://shopify/Collection/414044848342",
+    "Handle": "summer-autumn-base-layers",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ Short Sleeve T-Shirts Europe",
+    "Collection ID": "gid://shopify/Collection/414044881110",
+    "Handle": "gamewear-3d-short-sleeve-t-shirts-europe",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ T-Shirts DGT",
+    "Collection ID": "gid://shopify/Collection/414044913878",
+    "Handle": "gamewear-3d-short-sleeve-t-shirts-europe-dgt",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ Long Sleeve T-Shirts Europe",
+    "Collection ID": "gid://shopify/Collection/414044946646",
+    "Handle": "gamewear-3d-long-sleeve-t-shirts-europe",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ Towels 100x160",
+    "Collection ID": "gid://shopify/Collection/414045077718",
+    "Handle": "gamewear-3d-towels-160x100",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ Towels 70x140",
+    "Collection ID": "gid://shopify/Collection/414045110486",
+    "Handle": "gamewear-3d-towels-140x70",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Gamewear 3D ▸ 30x50",
+    "Collection ID": "gid://shopify/Collection/414045143254",
+    "Handle": "gamewear-3d-30x50",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "DGT T-shirts",
+    "Collection ID": "gid://shopify/Collection/414045176022",
+    "Handle": "dgt-t-shirts",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Merino Beanie",
+    "Collection ID": "gid://shopify/Collection/414045208790",
+    "Handle": "merino-beanie",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Fusion Collection",
+    "Collection ID": "gid://shopify/Collection/414045241558",
+    "Handle": "fusion-collection",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "DGT Collection",
+    "Collection ID": "gid://shopify/Collection/414045274326",
+    "Handle": "dgt-collection",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Wolf",
+    "Collection ID": "gid://shopify/Collection/414045405398",
+    "Handle": "wolf",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "HOT Products",
+    "Collection ID": "gid://shopify/Collection/414045470934",
+    "Handle": "hot",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Fusion",
+    "Collection ID": "gid://shopify/Collection/414045536470",
+    "Handle": "fusion_collection",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Pre Order Collection",
+    "Collection ID": "gid://shopify/Collection/414045569238",
+    "Handle": "preorder-collection",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Collection FB & Google & TikTok Feed",
+    "Collection ID": "gid://shopify/Collection/414045602006",
+    "Handle": "collection-fb-feed",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Fusion Collection",
+    "Collection ID": "gid://shopify/Collection/414045667542",
+    "Handle": "fusion-camouflage",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Hunting Sale",
+    "Collection ID": "gid://shopify/Collection/418495070422",
+    "Handle": "hunting-sale",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Summer Collection",
+    "Collection ID": "gid://shopify/Collection/634692600148",
+    "Handle": "summer-collection",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "The 5WL Alpha Ultralight Hunting Collection",
+    "Collection ID": "gid://shopify/Collection/656487317844",
+    "Handle": "the-5wl-alpha-ultralight-hunting-collection",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "6OL layer",
+    "Collection ID": "gid://shopify/Collection/664792433013",
+    "Handle": "6ol-layer",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "5WL layer",
+    "Collection ID": "gid://shopify/Collection/664792465781",
+    "Handle": "5wl-layer",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "4IL Hunting Insulation Layer",
+    "Collection ID": "gid://shopify/Collection/664792498549",
+    "Handle": "4il-hunting-insulation-layer",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "3ML Mid-Layer",
+    "Collection ID": "gid://shopify/Collection/664792531317",
+    "Handle": "3ml-mid-layer",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "2BL Base Layer",
+    "Collection ID": "gid://shopify/Collection/664792564085",
+    "Handle": "2bl-base-layer",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "1UL Underwear",
+    "Collection ID": "gid://shopify/Collection/664792596853",
+    "Handle": "1ul-underwear",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Winter Shooting Jackets & Hunting Coats",
+    "Collection ID": "gid://shopify/Collection/665350898037",
+    "Handle": "winter-shooting-jackets-hunting-coats-uk",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Waterproof Hunting Jackets, Rain Shooting Jackets & Gear",
+    "Collection ID": "gid://shopify/Collection/665351881077",
+    "Handle": "hunting-rain-jackets-waterproof-shooting-clothing-packable-gear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Best Packable Goose Down Hunting Jackets and Puffer Vests Among Quality Hunting Clothing Brands",
+    "Collection ID": "gid://shopify/Collection/665352044917",
+    "Handle": "best-hunting-down-jackets-quality-hunting-clothing-brands",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Merino Wool Jackets & Base Layers, Merino Wool Clothing",
+    "Collection ID": "gid://shopify/Collection/665352110453",
+    "Handle": "best-merino-wool-hunting-clothes-quality-base-layers-jackets-top-brand-gear-mens-womens",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Shirts, T-shirts, Merino Wool Base Layers and Thermal Underwear",
+    "Collection ID": "gid://shopify/Collection/665355354485",
+    "Handle": "hunting-t-shirts-merino-wool-base-layers-thermal-underwear",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Best Insulated Hunting Trousers for Ultimate Comfort, Protection",
+    "Collection ID": "gid://shopify/Collection/665355387253",
+    "Handle": "insulated-waterproof-hunting-trousers",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Fleece Hunting Jackets & Clothes, Softshell Hunting Jackets",
+    "Collection ID": "gid://shopify/Collection/665487802741",
+    "Handle": "best-polar-fleece-hunting-clothes-softshell-jackets",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Waterproof Hunting Trousers: Real-World Performance in the Field",
+    "Collection ID": "gid://shopify/Collection/665487835509",
+    "Handle": "waterproof-mens-shooting-hunting-trousers",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Upland Hunting Trousers Built for Thick Cover & Fast Movement",
+    "Collection ID": "gid://shopify/Collection/665487999349",
+    "Handle": "upland-hunting-trousers-brush-shooting",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Men's Thermal Leggings & Base Layer Bottoms",
+    "Collection ID": "gid://shopify/Collection/665488032117",
+    "Handle": "base-layer-bottoms-thermal-leggings-hunting",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Winter Shooting Clothing, Cold Weather Gear, Waterproof Jackets",
+    "Collection ID": "gid://shopify/Collection/665488097653",
+    "Handle": "winter-shooting-clothing-uk-waterproof-hunting-jackets",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Best Merino Wool and Thermal Base Layers for Hunting",
+    "Collection ID": "gid://shopify/Collection/665488163189",
+    "Handle": "merino-wool-hunting-base-layers-thermal-underwear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Best Hunting Fleece & Mid Layers for Cold Weather | Hillman",
+    "Collection ID": "gid://shopify/Collection/665488195957",
+    "Handle": "hunting-fleece-merino-mid-layers-cold-weather",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Best Shooting Camo Jackets UK | Waterproof Hunting Gear",
+    "Collection ID": "gid://shopify/Collection/665488327029",
+    "Handle": "camo-shooting-jackets",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Shooting Camo Trousers UK: Waterproof Hunting & Outdoor Gear",
+    "Collection ID": "gid://shopify/Collection/665488425333",
+    "Handle": "shooting-camo-trousers-uk-waterproof-hunting-gear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Boots – Shooting Footwear | UK’s Best for Men & Women",
+    "Collection ID": "gid://shopify/Collection/665488458101",
+    "Handle": "wide-fit-hunting-boots",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Lightweight Waterproof Hunting Jacket, Rain Gear for UK Hunters",
+    "Collection ID": "gid://shopify/Collection/665489408373",
+    "Handle": "waterproof-hunting-jackets-rain-gear-uk",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Best Down Hunting Jackets, Puffers & Warm Insulated Jackets",
+    "Collection ID": "gid://shopify/Collection/666609222005",
+    "Handle": "best-packable-hunting-goose-down-puffy-jackets-puffer-vests-mens-womens-quality-clothing-brands",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Shirts & Merino Wool Base Layers, Camo T-shirts",
+    "Collection ID": "gid://shopify/Collection/666609516917",
+    "Handle": "camo-hunting-t-shirts-merino-wool-base-layers-thermal-underwear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Best Hot Weather Hunting Clothes for Summer",
+    "Collection ID": "gid://shopify/Collection/666610434421",
+    "Handle": "summer-hunting-jacket-trousers-vests-shirts-uk",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Season’s Best Gear for Deer Stalking and Pheasant Shooting",
+    "Collection ID": "gid://shopify/Collection/690583273845",
+    "Handle": "best-gear-for-deer-stalking-and-game-shooting",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "New Hunting Gear 2026 - Explore Hillman's Clothes, Boots and Equipment",
+    "Collection ID": "gid://shopify/Collection/690583372149",
+    "Handle": "new-hunting-gear-2026-explore-hillmans-clothes-boots-and-equipment",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Outlet, Clothes on Sale & Gear Clearance",
+    "Collection ID": "gid://shopify/Collection/690583798133",
+    "Handle": "hunting-outlet-clothes-on-sale-gear-clearance",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Backpacks UK – Waterproof, Camo & Lightweight Packs",
+    "Collection ID": "gid://shopify/Collection/690585010549",
+    "Handle": "hunting-backpacks-uk",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Top Hunting Accessories UK: Essential Gear for Avid Shooters",
+    "Collection ID": "gid://shopify/Collection/690585141621",
+    "Handle": "hunting-equipment-accessories-uk",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Gamewear 3D Wildlife T-shirts & Towels | Elk, Red Deer, Roe Deer & Wild Boar",
+    "Collection ID": "gid://shopify/Collection/690761236853",
+    "Handle": "gamewear-wildlife-t-shirts-towels-elk-red-deer-roe-deer-wild-boar",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Gear Deals",
+    "Collection ID": "gid://shopify/Collection/692447150453",
+    "Handle": "hunting-gear-deals",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Shooting Clothing Sale Hunting Clearance | Hillman UK Deals",
+    "Collection ID": "gid://shopify/Collection/692447215989",
+    "Handle": "shooting-clothing-sale-hunting-clearance",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Wide Fit Hunting Boots (EE)",
+    "Collection ID": "gid://shopify/Collection/702339645813",
+    "Handle": "extra-wide-hunting-boots-wide-hunt-footwear",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Shooting Accessories & Equipment",
+    "Collection ID": "gid://shopify/Collection/702362255733",
+    "Handle": "shooting-accessories-equipment",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Shotgun Cartridge Belts | Ammo and Bullet Pouches",
+    "Collection ID": "gid://shopify/Collection/702976491893",
+    "Handle": "cartridge-belt-ammo-bullet-pouch",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Backpacks & Shooting Bags",
+    "Collection ID": "gid://shopify/Collection/703319802229",
+    "Handle": "hunting-backpacks-shooting-bags",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Black Friday Sale - Shooting Clothing & Hunting Gear",
+    "Collection ID": "gid://shopify/Collection/704038994293",
+    "Handle": "black-friday-deals-shooting-clothing-hunting-gear",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Best Christmas & New Year Gifts for Hunters",
+    "Collection ID": "gid://shopify/Collection/704313786741",
+    "Handle": "best-christmas-new-year-gifts-for-hunters",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Pre-Order Collection",
+    "Collection ID": "gid://shopify/Collection/727719182709",
+    "Handle": "pre-order-collection",
+    "Online Store status": "Inactive"
+  },
+  {
+    "Collection title": "Merino Wool Hunting Clothing",
+    "Collection ID": "gid://shopify/Collection/729044156789",
+    "Handle": "merino-wool-hunting-clothing",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Men's Hunting Boots & Shooting Boots",
+    "Collection ID": "gid://shopify/Collection/732356116853",
+    "Handle": "mens-hunting-boots",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Waterproof Hunting Boots & Shooting Boots",
+    "Collection ID": "gid://shopify/Collection/732459467125",
+    "Handle": "waterproof-hunting-boots",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Insulated Hunting Boots & Winter Shooting Boots",
+    "Collection ID": "gid://shopify/Collection/732459499893",
+    "Handle": "insulated-hunting-boots",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Lightweight Hunting Boots & Shooting Boots",
+    "Collection ID": "gid://shopify/Collection/732459532661",
+    "Handle": "lightweight-hunting-boots",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Socks",
+    "Collection ID": "gid://shopify/Collection/732903506293",
+    "Handle": "hunting-socks",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Hunting Trainers",
+    "Collection ID": "gid://shopify/Collection/732903604597",
+    "Handle": "hunting-trainers",
+    "Online Store status": "Active"
+  },
+  {
+    "Collection title": "Merino Wool Long Johns for Hunting",
+    "Collection ID": "gid://shopify/Collection/732937388405",
+    "Handle": "merino-wool-long-johns-hunting",
+    "Online Store status": "Active"
+  }
+]

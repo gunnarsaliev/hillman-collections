@@ -4,6 +4,8 @@ import config from "@payload-config"
 import { getPayload } from "payload"
 
 import type {
+  BreadcrumbCollection,
+  BreadcrumbSummary,
   CategorySummary,
   CollectionSummary,
   StoreSummary,
@@ -29,37 +31,98 @@ export async function getStores(): Promise<{
   const payload = await getPayload({ config })
   const all = { pagination: false, depth: 0 } as const
 
-  const [stores, mains, categories, collections] = await Promise.all([
-    payload.find({ collection: "stores", sort: "order", ...all }),
-    payload.find({
-      collection: "main-categories",
-      sort: "order",
-      joins: false,
-      ...all,
-    }),
-    payload.find({
-      collection: "categories",
-      sort: "order",
-      joins: false,
-      ...all,
-    }),
-    payload.find({
-      collection: "shopify-collections",
-      select: {
-        title: true,
-        handle: true,
-        productCount: true,
-        store: true,
-        category: true,
-        updatedAt: true,
-      },
-      ...all,
-    }),
-  ])
+  const [stores, mains, categories, collections, breadcrumbs] =
+    await Promise.all([
+      payload.find({ collection: "stores", sort: "order", ...all }),
+      payload.find({
+        collection: "main-categories",
+        sort: "order",
+        joins: false,
+        ...all,
+      }),
+      payload.find({
+        collection: "categories",
+        sort: "order",
+        joins: false,
+        ...all,
+      }),
+      payload.find({
+        collection: "shopify-collections",
+        select: {
+          title: true,
+          handle: true,
+          productCount: true,
+          status: true,
+          breadcrumb: true,
+          underHome: true,
+          store: true,
+          category: true,
+          updatedAt: true,
+        },
+        ...all,
+      }),
+      payload.find({ collection: "breadcrumbs", sort: "order", ...all }),
+    ])
 
   const mainsByStore = groupBy(mains.docs, (m) => m.store)
   const categoriesByMain = groupBy(categories.docs, (c) => c.mainCategory)
   const collectionsByCategory = groupBy(collections.docs, (c) => c.category)
+
+  const breadcrumbsByParent = groupBy(breadcrumbs.docs, (b) => b.parent ?? null)
+  const collectionById = new Map(collections.docs.map((c) => [c.id, c]))
+
+  const linkedIds = new Set(breadcrumbs.docs.map((b) => b.collection))
+  const toBreadcrumbCollection = (
+    c: (typeof collections.docs)[number]
+  ): BreadcrumbCollection => ({
+    docId: c.id,
+    title: c.title,
+    handle: c.handle,
+    inactive: c.status === "inactive",
+  })
+  // A link from a breadcrumb counts before a collection's own placement.
+  const unlinked = collections.docs
+    .filter((c) => !linkedIds.has(c.id))
+    .sort((a, b) => a.title.localeCompare(b.title))
+  const placedByBreadcrumb = groupBy(unlinked, (c) => c.breadcrumb ?? null)
+
+  const breadcrumbsUnder = (
+    parent: number | null,
+    store: number
+  ): BreadcrumbSummary[] =>
+    (breadcrumbsByParent.get(parent) ?? [])
+      .filter((b) => b.store === store)
+      .map((b) => {
+        const linked = collectionById.get(b.collection as number)
+        return {
+          id: `b${b.id}`,
+          docId: b.id,
+          name: b.name,
+          nameEn: b.nameEn ?? "",
+          collection: linked ? toBreadcrumbCollection(linked) : null,
+          placed: (placedByBreadcrumb.get(b.id) ?? []).map(
+            toBreadcrumbCollection
+          ),
+          collectionPagesOnly: Boolean(b.collectionPagesOnly),
+          children: breadcrumbsUnder(b.id, store),
+        }
+      })
+
+  /** What is not under a breadcrumb. */
+  const restOf = (store: number) => {
+    const rest = (placedByBreadcrumb.get(null) ?? []).filter(
+      (c) => c.store === store
+    )
+    const unplaced = rest.filter((c) => !c.underHome && c.status !== "inactive")
+    const total = collections.docs.filter(
+      (c) => c.store === store && c.status !== "inactive"
+    ).length
+    return {
+      underHome: rest.filter((c) => c.underHome).map(toBreadcrumbCollection),
+      unplaced: unplaced.map(toBreadcrumbCollection),
+      coverage: { placed: total - unplaced.length, total },
+    }
+  }
 
   const tree = stores.docs.map((store): StoreSummary => {
     const summaries = (mainsByStore.get(store.id) ?? []).map(
@@ -79,6 +142,9 @@ export async function getStores(): Promise<{
                 title: col.title,
                 handle: col.handle,
                 productCount: col.productCount ?? null,
+                inactive: col.status === "inactive",
+                breadcrumbId: (col.breadcrumb as number | null) ?? null,
+                underHome: Boolean(col.underHome),
               }))
               .sort((a, b) => a.title.localeCompare(b.title, store.language)),
           })
@@ -98,14 +164,17 @@ export async function getStores(): Promise<{
     return {
       docId: store.id,
       code: store.code,
+      language: store.language,
       name: store.name,
       collectionCount: collections.docs.filter((c) => c.store === store.id)
         .length,
       categories: summaries,
+      breadcrumbs: breadcrumbsUnder(null, store.id),
+      ...restOf(store.id),
     }
   })
 
-  const lastUpdated = [stores, mains, categories, collections]
+  const lastUpdated = [stores, mains, categories, collections, breadcrumbs]
     .flatMap((result) => result.docs.map((d) => d.updatedAt))
     .reduce<string | null>((max, d) => (max && max > d ? max : d), null)
 

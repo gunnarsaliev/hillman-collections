@@ -13,7 +13,9 @@
     "payload": "payload",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
-    "cms:import": "payload run scripts/import-to-payload.ts"
+    "cms:import": "payload run scripts/import-to-payload.ts",
+    "cms:import-breadcrumbs": "payload run scripts/import-breadcrumbs.ts",
+    "cms:import-status": "payload run scripts/import-status.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

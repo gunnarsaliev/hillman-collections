@@ -11,6 +11,7 @@ import {
 
 import {
   deleteItem,
+  saveBreadcrumb,
   saveCategory,
   saveCollection,
   saveMainCategory,
@@ -34,7 +35,9 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { breadcrumbRootId } from "@/lib/breadcrumbs"
 import type {
+  BreadcrumbSummary,
   CategorySummary,
   CollectionSummary,
   StoreSummary,
@@ -42,9 +45,13 @@ import type {
 } from "@/lib/categories"
 import { cn } from "@/lib/utils"
 
-/** An item in the tree, by its Payload record. */
+/**
+ * An item in the tree, by its Payload record. "breadcrumbs" is the store at the top of
+ * the breadcrumbs view.
+ */
 export type Target = {
-  type: "store" | "main" | "category" | "collection"
+  type:
+    "store" | "main" | "category" | "collection" | "breadcrumbs" | "breadcrumb"
   docId: number
 }
 
@@ -59,6 +66,22 @@ type Place =
       category: SubcategorySummary
     }
   | { type: "collection"; store: StoreSummary; collection: CollectionSummary }
+  | { type: "breadcrumbs"; store: StoreSummary }
+  | {
+      type: "breadcrumb"
+      store: StoreSummary
+      breadcrumb: BreadcrumbSummary
+      parent: BreadcrumbSummary | null
+    }
+
+type BreadcrumbPlace = Extract<
+  Place,
+  { type: "breadcrumbs" } | { type: "breadcrumb" }
+>
+type CatalogPlace = Exclude<Place, BreadcrumbPlace>
+
+const isBreadcrumbPlace = (place: Place): place is BreadcrumbPlace =>
+  place.type === "breadcrumbs" || place.type === "breadcrumb"
 
 type Job = { action: "add" | "edit" | "delete"; place: Place }
 
@@ -66,6 +89,20 @@ function findPlace(stores: StoreSummary[], target: Target): Place | null {
   for (const store of stores) {
     if (target.type === "store") {
       if (store.docId === target.docId) return { type: "store", store }
+      continue
+    }
+    if (target.type === "breadcrumbs") {
+      if (store.docId === target.docId) return { type: "breadcrumbs", store }
+      continue
+    }
+    if (target.type === "breadcrumb") {
+      for (const top of store.breadcrumbs) {
+        if (top.docId === target.docId)
+          return { type: "breadcrumb", store, breadcrumb: top, parent: null }
+        const child = top.children.find((b) => b.docId === target.docId)
+        if (child)
+          return { type: "breadcrumb", store, breadcrumb: child, parent: top }
+      }
       continue
     }
     for (const main of store.categories) {
@@ -149,8 +186,22 @@ export function CategoryEditor({
                 error={error}
                 run={run}
               />
+            ) : isBreadcrumbPlace(job.place) ? (
+              <BreadcrumbForm
+                action={job.action}
+                place={job.place}
+                pending={pending}
+                error={error}
+                run={run}
+              />
             ) : (
-              <EditForm job={job} pending={pending} error={error} run={run} />
+              <EditForm
+                action={job.action}
+                place={job.place}
+                pending={pending}
+                error={error}
+                run={run}
+              />
             )}
           </DialogContent>
         )}
@@ -169,6 +220,10 @@ function pathTo(place: Place) {
       return [place.store.code, place.main.id, place.category.id]
     case "collection":
       return []
+    case "breadcrumbs":
+      return [breadcrumbRootId(place.store)]
+    case "breadcrumb":
+      return [breadcrumbRootId(place.store), place.breadcrumb.id]
   }
 }
 
@@ -246,8 +301,158 @@ function Cancel({ pending }: { pending: boolean }) {
   )
 }
 
-function EditForm({ job, pending, error, run }: FormProps & { job: Job }) {
-  const { action, place } = job
+/** Every collection of a store once, grouped by main category. */
+function collectionGroups(store: StoreSummary) {
+  return store.categories.map((main) => ({
+    id: main.id,
+    name: main.name,
+    // The "All …" entry repeats the others.
+    collections: [
+      ...new Map(
+        main.subcategories.flatMap((s) => s.collections).map((c) => [c.id, c])
+      ).values(),
+    ].sort((a, b) => a.title.localeCompare(b.title)),
+  }))
+}
+
+function BreadcrumbForm({
+  action,
+  place,
+  pending,
+  error,
+  run,
+}: FormProps & { action: Job["action"]; place: BreadcrumbPlace }) {
+  const { store } = place
+  const adding = action === "add"
+  const current =
+    !adding && place.type === "breadcrumb" ? place.breadcrumb : null
+  const parent =
+    place.type === "breadcrumb"
+      ? adding
+        ? place.breadcrumb
+        : place.parent
+      : null
+  const hasChildren = Boolean(current?.children.length)
+
+  // Each collection can be used once.
+  const used = new Set(
+    store.breadcrumbs
+      .flatMap((b) => [b, ...b.children])
+      .filter((b) => b.docId !== current?.docId)
+      .map((b) => b.collection?.docId)
+  )
+
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const value = (name: string) => String(form.get(name) ?? "")
+    const id = (name: string) => (value(name) ? Number(value(name)) : null)
+    run(() =>
+      saveBreadcrumb({
+        id: current?.docId,
+        storeId: store.docId,
+        parentId: id("parent"),
+        collectionId: id("collection"),
+        collectionPagesOnly: form.has("collectionPagesOnly"),
+        name: value("name"),
+        nameEn: value("nameEn"),
+      })
+    )
+  }
+
+  return (
+    <form onSubmit={submit} className="grid gap-4">
+      <DialogHeader>
+        <DialogTitle>{adding ? "Add" : "Edit"} breadcrumb</DialogTitle>
+        <DialogDescription>
+          Only in {store.name}. Nothing changes in Shopify.
+        </DialogDescription>
+      </DialogHeader>
+      <Field
+        label="Name"
+        name="name"
+        required
+        autoFocus
+        hint="In the language of the store. Be descriptive: “Hunting Jackets”, not “Jackets”."
+        defaultValue={current?.name}
+      />
+      <Field
+        label="English name"
+        name="nameEn"
+        hint="Optional. Lets you find it by searching in English."
+        defaultValue={current?.nameEn}
+      />
+      {!hasChildren && (
+        <SelectField
+          label="Placed under"
+          name="parent"
+          defaultValue={parent?.docId ?? ""}
+        >
+          <option value="">Home (first level)</option>
+          {store.breadcrumbs
+            .filter((b) => b.docId !== current?.docId)
+            .map((b) => (
+              <option key={b.id} value={b.docId}>
+                {b.name}
+              </option>
+            ))}
+        </SelectField>
+      )}
+      <SelectField
+        label="Links to collection"
+        name="collection"
+        hint="Don't use sale, seasonal or camo-pattern collections."
+        defaultValue={current?.collection?.docId ?? ""}
+      >
+        <option value="">Not created in Shopify yet</option>
+        {collectionGroups(store).map((group) => (
+          <optgroup key={group.id} label={group.name}>
+            {group.collections
+              .filter((c) => !used.has(c.docId))
+              .map((c) => (
+                <option key={c.id} value={c.docId}>
+                  {c.inactive && "Inactive: "}
+                  {c.title} (/{c.handle})
+                </option>
+              ))}
+          </optgroup>
+        ))}
+      </SelectField>
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          name="collectionPagesOnly"
+          defaultChecked={current?.collectionPagesOnly}
+          className="mt-0.5 size-4 accent-primary"
+        />
+        <span>
+          Only for collection pages
+          <span className="block text-xs text-muted-foreground">
+            Never used for products, e.g. “Hunting Gear by Pursuit”.
+          </span>
+        </span>
+      </label>
+      <FormError error={error} />
+      <DialogFooter>
+        <Cancel pending={pending} />
+        <Button type="submit" disabled={pending}>
+          {pending ? "Saving…" : adding ? "Add breadcrumb" : "Save"}
+        </Button>
+      </DialogFooter>
+    </form>
+  )
+}
+
+/** Value of the "Directly under Home" option. */
+const UNDER_HOME = "home"
+
+function EditForm({
+  action,
+  place,
+  pending,
+  error,
+  run,
+}: FormProps & { action: Job["action"]; place: CatalogPlace }) {
   const { store } = place
   const adding = action === "add"
 
@@ -273,6 +478,12 @@ function EditForm({ job, pending, error, run }: FormProps & { job: Job }) {
         : null
   const collection = place.type === "collection" ? place.collection : null
   const isAll = !adding && place.type === "category" && place.category.isAll
+  // A collection that a breadcrumb links to has its place already.
+  const linkedFrom = collection
+    ? store.breadcrumbs
+        .flatMap((b) => [b, ...b.children])
+        .find((b) => b.collection?.docId === collection.docId)
+    : undefined
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -296,6 +507,12 @@ function EditForm({ job, pending, error, run }: FormProps & { job: Job }) {
         title: value("title"),
         handle: value("handle"),
         categoryId: Number(value("parent")),
+        placement: linkedFrom
+          ? undefined
+          : {
+              breadcrumbId: Number(value("breadcrumb")) || null,
+              underHome: value("breadcrumb") === UNDER_HOME,
+            },
       })
     })
   }
@@ -346,6 +563,38 @@ function EditForm({ job, pending, error, run }: FormProps & { job: Job }) {
               </optgroup>
             ))}
           </SelectField>
+          {linkedFrom ? (
+            <p className="text-xs text-muted-foreground">
+              The breadcrumb “{linkedFrom.name}” links to this collection.
+            </p>
+          ) : (
+            <SelectField
+              label="Breadcrumb"
+              name="breadcrumb"
+              hint="Where its page is shown in the breadcrumbs."
+              defaultValue={
+                collection?.underHome
+                  ? UNDER_HOME
+                  : (collection?.breadcrumbId ?? "")
+              }
+            >
+              <option value="">Not placed</option>
+              <option value={UNDER_HOME}>Directly under Home</option>
+              {store.breadcrumbs
+                .flatMap((top) => [
+                  { id: top.docId, name: top.name },
+                  ...top.children.map((child) => ({
+                    id: child.docId,
+                    name: `${top.name} › ${child.name}`,
+                  })),
+                ])
+                .map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+            </SelectField>
+          )}
         </>
       ) : (
         <>
@@ -410,20 +659,23 @@ function DeleteForm({
   error,
   run,
 }: FormProps & { place: Place }) {
-  if (place.type === "store") return null
+  if (place.type === "store" || place.type === "breadcrumbs") return null
   const { type } = place
 
   const noun = {
     main: "main category",
     category: "category",
     collection: "collection",
+    breadcrumb: "breadcrumb",
   }[place.type]
   const { name, docId } =
     place.type === "main"
       ? place.main
       : place.type === "category"
         ? place.category
-        : { name: place.collection.title, docId: place.collection.docId }
+        : place.type === "breadcrumb"
+          ? place.breadcrumb
+          : { name: place.collection.title, docId: place.collection.docId }
 
   let contents = ""
   if (place.type === "main") {
@@ -435,7 +687,19 @@ function DeleteForm({
   } else if (place.type === "category") {
     const n = place.category.collections.length
     if (n > 0) contents = `its ${plural(n, "collection", "collections")} `
+  } else if (place.type === "breadcrumb") {
+    const n = place.breadcrumb.children.length
+    if (n > 0)
+      contents = `the ${plural(n, "breadcrumb", "breadcrumbs")} below it `
   }
+
+  const placed =
+    place.type === "breadcrumb"
+      ? [place.breadcrumb, ...place.breadcrumb.children].reduce(
+          (n, b) => n + b.placed.length,
+          0
+        )
+      : 0
 
   return (
     <>
@@ -448,6 +712,8 @@ function DeleteForm({
           </strong>{" "}
           {contents && `and ${contents}`}from {place.store.name}. This can’t be
           undone. Nothing changes in Shopify.
+          {placed > 0 &&
+            ` ${plural(placed, "collection", "collections")} placed there will be kept, but without a place in the breadcrumbs.`}
         </DialogDescription>
       </DialogHeader>
       <FormError error={error} />
@@ -469,6 +735,8 @@ const ADD_LABEL = {
   store: "Add main category",
   main: "Add category",
   category: "Add collection",
+  breadcrumbs: "Add breadcrumb",
+  breadcrumb: "Add breadcrumb below",
 }
 
 /** The "…" menu of an item. Shows nothing when signed out. */
@@ -476,16 +744,20 @@ export function ItemMenu({
   target,
   name,
   isAll = false,
+  canAdd = true,
   className,
 }: {
   target: Target
   name: string
   isAll?: boolean
+  /** False for an item that can have nothing below it. */
+  canAdd?: boolean
   className?: string
 }) {
   const start = React.useContext(EditorContext)
   if (!start) return null
   const { type } = target
+  const isRoot = type === "store" || type === "breadcrumbs"
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -501,18 +773,18 @@ export function ItemMenu({
         <MoreHorizontal />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto min-w-44">
-        {type !== "collection" && (
+        {type !== "collection" && canAdd && (
           <DropdownMenuItem onClick={() => start("add", target)}>
             {type === "category" ? <FilePlus /> : <FolderPlus />}
             {ADD_LABEL[type]}
           </DropdownMenuItem>
         )}
-        {type !== "store" && (
+        {!isRoot && (
           <DropdownMenuItem onClick={() => start("edit", target)}>
             <Pencil /> {type === "collection" ? "Edit or move" : "Edit"}
           </DropdownMenuItem>
         )}
-        {type !== "store" && !isAll && (
+        {!isRoot && !isAll && (
           <DropdownMenuItem
             variant="destructive"
             onClick={() => start("delete", target)}

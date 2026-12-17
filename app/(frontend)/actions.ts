@@ -198,6 +198,8 @@ export async function saveCollection(input: {
   categoryId: number
   title: string
   handle: string
+  /** Its place in the breadcrumbs; leave out to keep it as it is. */
+  placement?: { breadcrumbId: number | null; underHome: boolean }
 }) {
   return change(async (req) => {
     const title = text(input.title, "Title")
@@ -243,7 +245,20 @@ export async function saveCollection(input: {
         `The handle “${handle}” already exists in ${store.name}.`
       )
 
-    const data = { title, handle, category: category.id }
+    const { placement } = input
+    const data = {
+      title,
+      handle,
+      category: category.id,
+      // The rules are in cms/shopify-collections.ts.
+      ...(placement && {
+        breadcrumb:
+          placement.breadcrumbId === null
+            ? null
+            : recordId(placement.breadcrumbId),
+        underHome: placement.underHome === true,
+      }),
+    }
     if (id === undefined)
       await req.payload.create({
         collection: "shopify-collections",
@@ -260,10 +275,81 @@ export async function saveCollection(input: {
   })
 }
 
+export async function saveBreadcrumb(input: {
+  /** Leave out to add a new one to `storeId`. */
+  id?: number
+  storeId: number
+  /** Null for the first level after Home. */
+  parentId: number | null
+  /** Null if the collection doesn't exist in Shopify yet. */
+  collectionId: number | null
+  collectionPagesOnly: boolean
+  name: string
+  nameEn: string
+}) {
+  return change(async (req) => {
+    // The rules for parents and collections are in cms/breadcrumbs.ts.
+    const data = {
+      name: text(input.name, "Name"),
+      nameEn: text(input.nameEn, "English name", false),
+      parent: input.parentId === null ? null : recordId(input.parentId),
+      collection:
+        input.collectionId === null ? null : recordId(input.collectionId),
+      collectionPagesOnly: input.collectionPagesOnly === true,
+    }
+    const current =
+      input.id === undefined
+        ? null
+        : await req.payload.findByID({
+            collection: "breadcrumbs",
+            id: recordId(input.id),
+            ...asUser(req),
+          })
+    if (current && (current.parent ?? null) === data.parent) {
+      await req.payload.update({
+        collection: "breadcrumbs",
+        id: current.id,
+        data,
+        ...asUser(req),
+      })
+      return
+    }
+
+    // New or moved: place it after the others on its level.
+    const store = current ? (current.store as number) : recordId(input.storeId)
+    const { docs } = await req.payload.find({
+      collection: "breadcrumbs",
+      where: {
+        store: { equals: store },
+        parent:
+          data.parent === null ? { exists: false } : { equals: data.parent },
+      },
+      sort: "-order",
+      limit: 1,
+      ...asUser(req),
+    })
+    const order = (docs[0]?.order ?? -1) + 1
+    if (current)
+      await req.payload.update({
+        collection: "breadcrumbs",
+        id: current.id,
+        data: { ...data, order },
+        ...asUser(req),
+      })
+    else
+      await req.payload.create({
+        collection: "breadcrumbs",
+        data: { ...data, store, order },
+        ...asUser(req),
+      })
+  })
+}
+
 const COLLECTIONS = {
   main: "main-categories",
   category: "categories",
   collection: "shopify-collections",
+  breadcrumb: "breadcrumbs",
 } as const
 
 /** Also deletes everything inside it; see the `beforeDelete` hooks in `cms/`. */
