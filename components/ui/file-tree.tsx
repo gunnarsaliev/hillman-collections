@@ -20,6 +20,10 @@ function Tree({ className, ...props }: TreeProps) {
 
 type TreeFolderProps = {
   label: React.ReactNode
+  /** A control right after the label, outside the button that opens the folder. */
+  labelAction?: React.ReactNode
+  /** A line of text below the label. */
+  description?: React.ReactNode
   meta?: React.ReactNode
   /** Controls at the end of the row, outside the button that opens the folder. */
   actions?: React.ReactNode
@@ -32,6 +36,8 @@ type TreeFolderProps = {
 
 function TreeFolder({
   label,
+  labelAction,
+  description,
   meta,
   actions,
   open,
@@ -50,25 +56,45 @@ function TreeFolder({
       className="flex flex-col"
     >
       <div className="flex items-center gap-1 rounded-md pr-1 hover:bg-muted">
-        <button
-          type="button"
+        {/* Clicking anywhere here opens the folder; the button does it for the keyboard. */}
+        <div
           onClick={() => onOpenChange(!open)}
           className={cn(
-            "group flex min-w-0 flex-1 items-center gap-1.5 rounded-md py-1 pr-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1 pr-2",
             className
           )}
           style={{ paddingLeft: `${level * 1.25 + 0.25}rem` }}
         >
-          <ChevronRight
-            className={cn(
-              "size-3.5 shrink-0 text-muted-foreground transition-transform",
-              open && "rotate-90"
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                <ChevronRight
+                  className={cn(
+                    "size-3.5 shrink-0 text-muted-foreground transition-transform",
+                    open && "rotate-90"
+                  )}
+                />
+                <Icon className="size-4 shrink-0 text-amber-500" />
+                <span className="min-w-0 truncate">{label}</span>
+              </button>
+              {labelAction && (
+                <span
+                  className="flex shrink-0"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {labelAction}
+                </span>
+              )}
+            </div>
+            {description && (
+              <span className="flex min-w-0 pl-[2.625rem]">{description}</span>
             )}
-          />
-          <Icon className="size-4 shrink-0 text-amber-500" />
-          <span className="min-w-0 flex-1 truncate">{label}</span>
+          </div>
           {meta}
-        </button>
+        </div>
         {actions}
       </div>
       {open && (

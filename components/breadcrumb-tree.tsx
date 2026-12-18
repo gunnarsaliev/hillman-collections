@@ -3,6 +3,7 @@
 import { TriangleAlert } from "lucide-react"
 
 import { ItemMenu } from "@/components/category-editor"
+import { CopyNameButton } from "@/components/copy-button"
 import { EnglishTooltip } from "@/components/english-tooltip"
 import { StoreBadge } from "@/components/store-badge"
 import { Tree, TreeFile, TreeFolder } from "@/components/ui/file-tree"
@@ -19,6 +20,7 @@ import type {
   StoreLanguage,
   StoreSummary,
 } from "@/lib/categories"
+import { slugOf } from "@/lib/slug"
 import { cn } from "@/lib/utils"
 
 export function Trail({ items }: { items: string[] }) {
@@ -74,13 +76,17 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
   const collections = (items: BreadcrumbCollection[], level: number) =>
     items.map((c) => (
       <TreeFile key={c.docId} level={level}>
-        <span className="min-w-0 flex-1 truncate" title={c.title}>
-          {c.title}
+        <span className="flex min-w-0 flex-1 items-center gap-1">
+          <span className="truncate" title={c.title}>
+            {c.title}
+          </span>
+          <CopyNameButton name={c.title} />
         </span>
         <Link collection={c} />
         <ItemMenu
           target={{ type: "collection", docId: c.docId }}
           name={c.title}
+          slug={c.handle}
           className="-my-1 -mr-1"
         />
       </TreeFile>
@@ -117,41 +123,47 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
   ) => {
     const { id, children, placed } = breadcrumb
     const depth = parent ? 2 : 1
-    const label = (
-      <span className="flex min-w-0 flex-col">
-        <EnglishTooltip
-          name={breadcrumb.name}
-          nameEn={breadcrumb.nameEn}
-          className={cn("truncate", !parent && "font-medium")}
-        />
-        {breadcrumb.collectionPagesOnly ? (
-          <span className="truncate text-[11px] text-muted-foreground">
-            Only for collection pages
-          </span>
-        ) : (
-          // Products belong to the most specific level.
-          children.length === 0 && (
-            <Trail
-              items={[
-                ...trailOf(breadcrumb, parent, language),
-                "[Product name]",
-              ]}
-            />
-          )
-        )}
+    const name = (
+      <EnglishTooltip
+        name={breadcrumb.name}
+        nameEn={breadcrumb.nameEn}
+        className={cn("truncate", !parent && "font-medium")}
+      />
+    )
+    const copyName = <CopyNameButton name={breadcrumb.name} />
+    const description = breadcrumb.collectionPagesOnly ? (
+      <span className="truncate text-[11px] text-muted-foreground">
+        Only for collection pages
       </span>
+    ) : (
+      // Products belong to the most specific level.
+      children.length === 0 && (
+        <Trail
+          items={[...trailOf(breadcrumb, parent, language), "[Product name]"]}
+        />
+      )
     )
     const menu = (
       <ItemMenu
         target={{ type: "breadcrumb", docId: breadcrumb.docId }}
         name={breadcrumb.name}
+        // Without a collection, a slug for the one to create.
+        slug={
+          breadcrumb.collection?.handle ?? slugOf(breadcrumb.name, language)
+        }
         canAdd={!parent}
       />
     )
     if (children.length === 0 && placed.length === 0)
       return (
         <TreeFile key={id} level={depth}>
-          <span className="min-w-0 flex-1">{label}</span>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="flex items-center gap-1">
+              {name}
+              {copyName}
+            </span>
+            {description}
+          </span>
           <Link collection={breadcrumb.collection} />
           {menu}
         </TreeFile>
@@ -160,7 +172,9 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
       <TreeFolder
         key={id}
         level={depth}
-        label={label}
+        label={name}
+        labelAction={copyName}
+        description={description}
         meta={
           <>
             {children.length === 0 && (
@@ -207,6 +221,7 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
                 {store.name}
               </span>
             }
+            labelAction={<CopyNameButton name={store.name} />}
             meta={
               started && (
                 <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">

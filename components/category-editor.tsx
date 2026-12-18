@@ -2,6 +2,8 @@
 
 import * as React from "react"
 import {
+  Check,
+  Copy,
   FilePlus,
   FolderPlus,
   MoreHorizontal,
@@ -17,6 +19,7 @@ import {
   saveMainCategory,
   type ActionResult,
 } from "@/app/(frontend)/actions"
+import { useCopy } from "@/components/copy-button"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -739,23 +742,27 @@ const ADD_LABEL = {
   breadcrumb: "Add breadcrumb below",
 }
 
-/** The "…" menu of an item. Shows nothing when signed out. */
+/** The "…" menu of an item. Signed out, it only has "Copy slug". */
 export function ItemMenu({
   target,
   name,
+  slug,
   isAll = false,
   canAdd = true,
   className,
 }: {
   target: Target
   name: string
+  /** The slug to copy: a collection's handle, or one made from a category's name. */
+  slug?: string
   isAll?: boolean
   /** False for an item that can have nothing below it. */
   canAdd?: boolean
   className?: string
 }) {
   const start = React.useContext(EditorContext)
-  if (!start) return null
+  const { copied, copy } = useCopy()
+  if (!start && !slug) return null
   const { type } = target
   const isRoot = type === "store" || type === "breadcrumbs"
   return (
@@ -765,26 +772,31 @@ export function ItemMenu({
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label={`Actions for ${name}`}
+            aria-label={copied ? "Slug copied" : `Actions for ${name}`}
             className={cn("text-muted-foreground", className)}
           />
         }
       >
-        <MoreHorizontal />
+        {copied ? <Check /> : <MoreHorizontal />}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto min-w-44">
-        {type !== "collection" && canAdd && (
+        {slug && (
+          <DropdownMenuItem onClick={() => copy(slug)}>
+            <Copy /> Copy slug
+          </DropdownMenuItem>
+        )}
+        {start && type !== "collection" && canAdd && (
           <DropdownMenuItem onClick={() => start("add", target)}>
             {type === "category" ? <FilePlus /> : <FolderPlus />}
             {ADD_LABEL[type]}
           </DropdownMenuItem>
         )}
-        {!isRoot && (
+        {start && !isRoot && (
           <DropdownMenuItem onClick={() => start("edit", target)}>
             <Pencil /> {type === "collection" ? "Edit or move" : "Edit"}
           </DropdownMenuItem>
         )}
-        {!isRoot && !isAll && (
+        {start && !isRoot && !isAll && (
           <DropdownMenuItem
             variant="destructive"
             onClick={() => start("delete", target)}

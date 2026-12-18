@@ -16,6 +16,7 @@ import {
 
 import { BreadcrumbTree, Trail } from "@/components/breadcrumb-tree"
 import { CategoryEditor, ItemMenu } from "@/components/category-editor"
+import { CopyNameButton } from "@/components/copy-button"
 import { EnglishTooltip } from "@/components/english-tooltip"
 import { StoreBadge } from "@/components/store-badge"
 import { Button } from "@/components/ui/button"
@@ -35,6 +36,7 @@ import type {
   StoreCode,
   StoreSummary,
 } from "@/lib/categories"
+import { slugOf } from "@/lib/slug"
 import { cn } from "@/lib/utils"
 
 const CategoryGraph = dynamic(
@@ -488,6 +490,7 @@ export function CategoryExplorer({
                         {store.name}
                       </span>
                     }
+                    labelAction={<CopyNameButton name={store.name} />}
                     meta={<Count n={store.count} />}
                     actions={
                       <ItemMenu
@@ -509,11 +512,13 @@ export function CategoryExplorer({
                             className="font-medium"
                           />
                         }
+                        labelAction={<CopyNameButton name={cat.name} />}
                         meta={<Count n={cat.count} />}
                         actions={
                           <ItemMenu
                             target={{ type: "main", docId: cat.docId }}
                             name={cat.name}
+                            slug={slugOf(cat.name, store.language)}
                           />
                         }
                         open={isOpen(cat.id)}
@@ -530,11 +535,13 @@ export function CategoryExplorer({
                                 className={cn(sub.isAll && "font-medium")}
                               />
                             }
+                            labelAction={<CopyNameButton name={sub.name} />}
                             meta={<Count n={sub.collections.length} />}
                             actions={
                               <ItemMenu
                                 target={{ type: "category", docId: sub.docId }}
                                 name={sub.name}
+                                slug={slugOf(sub.name, store.language)}
                                 isAll={sub.isAll}
                               />
                             }
@@ -549,8 +556,11 @@ export function CategoryExplorer({
                             {sub.collections.map((c) => (
                               <TreeFile key={c.id} level={3}>
                                 <span className="flex min-w-0 flex-1 flex-col">
-                                  <span className="truncate" title={c.title}>
-                                    {c.title}
+                                  <span className="flex items-center gap-1">
+                                    <span className="truncate" title={c.title}>
+                                      {c.title}
+                                    </span>
+                                    <CopyNameButton name={c.title} />
                                   </span>
                                   {onlyBreadcrumbs && (
                                     <Trail items={trails.get(c.docId) ?? []} />
@@ -578,6 +588,7 @@ export function CategoryExplorer({
                                     docId: c.docId,
                                   }}
                                   name={c.title}
+                                  slug={c.handle}
                                   className="-my-1 -mr-1"
                                 />
                               </TreeFile>
