@@ -703,6 +703,13 @@ function DeleteForm({
           0
         )
       : 0
+  const products =
+    place.type === "breadcrumb"
+      ? [place.breadcrumb, ...place.breadcrumb.children].reduce(
+          (n, b) => n + b.products.length,
+          0
+        )
+      : 0
 
   return (
     <>
@@ -717,6 +724,8 @@ function DeleteForm({
           undone. Nothing changes in Shopify.
           {placed > 0 &&
             ` ${plural(placed, "collection", "collections")} placed there will be kept, but without a place in the breadcrumbs.`}
+          {products > 0 &&
+            ` Its ${plural(products, "product", "products")} will be kept, but without a breadcrumb.`}
         </DialogDescription>
       </DialogHeader>
       <FormError error={error} />

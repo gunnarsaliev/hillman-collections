@@ -25,14 +25,17 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import {
   breadcrumbRootId,
   placedGroupId,
+  productsGroupId,
   trailsByCollection,
   underHomeId,
   unplacedId,
+  unplacedProductsId,
 } from "@/lib/breadcrumbs"
 import type {
   BreadcrumbCollection,
   BreadcrumbSummary,
   CollectionSummary,
+  ProductSummary,
   StoreCode,
   StoreSummary,
 } from "@/lib/categories"
@@ -77,10 +80,12 @@ const breadcrumbIds = (stores: StoreSummary[]) =>
     breadcrumbRootId(store),
     underHomeId(store),
     unplacedId(store),
+    unplacedProductsId(store),
     ...store.breadcrumbs.flatMap((b) => [
       b.id,
       placedGroupId(b),
-      ...b.children.map((child) => child.id),
+      productsGroupId(b),
+      ...b.children.flatMap((child) => [child.id, productsGroupId(child)]),
     ]),
   ])
 
@@ -185,13 +190,16 @@ export function CategoryExplorer({
       texts.some((text) => text?.toLowerCase().includes(q))
     const matching = (items: BreadcrumbCollection[]) =>
       items.filter((c) => has(c.title, c.handle))
+    const matchingProducts = (items: ProductSummary[]) =>
+      items.filter((p) => has(p.title, p.handle))
     const search = (b: BreadcrumbSummary): BreadcrumbSummary[] => {
       if (has(b.name, b.nameEn, b.collection?.title, b.collection?.handle))
         return [b]
       const children = b.children.flatMap(search)
       const placed = matching(b.placed)
-      return children.length + placed.length > 0
-        ? [{ ...b, children, placed }]
+      const products = matchingProducts(b.products)
+      return children.length + placed.length + products.length > 0
+        ? [{ ...b, children, placed, products }]
         : []
     }
     return stores
@@ -202,12 +210,14 @@ export function CategoryExplorer({
         underHome: matching(store.underHome),
         // Only listed for stores that have breadcrumbs.
         unplaced: store.breadcrumbs.length > 0 ? matching(store.unplaced) : [],
+        unplacedProducts: matchingProducts(store.unplacedProducts),
       }))
       .filter(
         (store) =>
           store.breadcrumbs.length +
             store.underHome.length +
-            store.unplaced.length >
+            store.unplaced.length +
+            store.unplacedProducts.length >
           0
       )
   }, [stores, activeStores, q])

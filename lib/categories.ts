@@ -44,6 +44,9 @@ export type BreadcrumbCollection = Pick<
   "docId" | "title" | "handle" | "inactive"
 >
 
+/** A Shopify product, under the breadcrumb level its trail ends with. */
+export type ProductSummary = { docId: number; title: string; handle: string }
+
 /** A level of a breadcrumb trail. Only the first level has children. */
 export type BreadcrumbSummary = {
   id: string
@@ -57,6 +60,8 @@ export type BreadcrumbSummary = {
   placed: BreadcrumbCollection[]
   /** Never part of the trail of a product. */
   collectionPagesOnly: boolean
+  /** Products whose trail ends here. */
+  products: ProductSummary[]
   children: BreadcrumbSummary[]
 }
 
@@ -72,6 +77,8 @@ export type StoreSummary = {
   underHome: BreadcrumbCollection[]
   /** Collections without a place in the breadcrumbs, except inactive ones. */
   unplaced: BreadcrumbCollection[]
+  /** Products without a breadcrumb, e.g. because theirs was deleted. */
+  unplacedProducts: ProductSummary[]
   /** How many collections are not inactive, and how many of those have a place. */
   coverage: { placed: number; total: number }
 }

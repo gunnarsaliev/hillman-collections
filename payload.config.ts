@@ -8,6 +8,7 @@ import sharp from "sharp"
 import { Breadcrumbs } from "./cms/breadcrumbs"
 import { Categories } from "./cms/categories"
 import { MainCategories } from "./cms/main-categories"
+import { Products } from "./cms/products"
 import { ShopifyCollections } from "./cms/shopify-collections"
 import { mcp } from "./cms/mcp"
 import { Stores } from "./cms/stores"
@@ -25,6 +26,7 @@ export default buildConfig({
     Categories,
     MainCategories,
     Breadcrumbs,
+    Products,
     Stores,
     Users,
   ],

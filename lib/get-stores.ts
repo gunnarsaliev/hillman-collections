@@ -8,6 +8,7 @@ import type {
   BreadcrumbSummary,
   CategorySummary,
   CollectionSummary,
+  ProductSummary,
   StoreSummary,
   SubcategorySummary,
 } from "@/lib/categories"
@@ -31,7 +32,7 @@ export async function getStores(): Promise<{
   const payload = await getPayload({ config })
   const all = { pagination: false, depth: 0 } as const
 
-  const [stores, mains, categories, collections, breadcrumbs] =
+  const [stores, mains, categories, collections, breadcrumbs, products] =
     await Promise.all([
       payload.find({ collection: "stores", sort: "order", ...all }),
       payload.find({
@@ -62,6 +63,18 @@ export async function getStores(): Promise<{
         ...all,
       }),
       payload.find({ collection: "breadcrumbs", sort: "order", ...all }),
+      payload.find({
+        collection: "products",
+        sort: "title",
+        select: {
+          title: true,
+          handle: true,
+          store: true,
+          breadcrumb: true,
+          updatedAt: true,
+        },
+        ...all,
+      }),
     ])
 
   const mainsByStore = groupBy(mains.docs, (m) => m.store)
@@ -86,6 +99,16 @@ export async function getStores(): Promise<{
     .sort((a, b) => a.title.localeCompare(b.title))
   const placedByBreadcrumb = groupBy(unlinked, (c) => c.breadcrumb ?? null)
 
+  const productsByBreadcrumb = groupBy(
+    products.docs,
+    (p) => p.breadcrumb ?? null
+  )
+  const toProduct = (p: (typeof products.docs)[number]): ProductSummary => ({
+    docId: p.id,
+    title: p.title,
+    handle: p.handle,
+  })
+
   const breadcrumbsUnder = (
     parent: number | null,
     store: number
@@ -104,6 +127,7 @@ export async function getStores(): Promise<{
             toBreadcrumbCollection
           ),
           collectionPagesOnly: Boolean(b.collectionPagesOnly),
+          products: (productsByBreadcrumb.get(b.id) ?? []).map(toProduct),
           children: breadcrumbsUnder(b.id, store),
         }
       })
@@ -119,6 +143,9 @@ export async function getStores(): Promise<{
     ).length
     return {
       underHome: rest.filter((c) => c.underHome).map(toBreadcrumbCollection),
+      unplacedProducts: (productsByBreadcrumb.get(null) ?? [])
+        .filter((p) => p.store === store)
+        .map(toProduct),
       unplaced: unplaced.map(toBreadcrumbCollection),
       coverage: { placed: total - unplaced.length, total },
     }
@@ -174,7 +201,14 @@ export async function getStores(): Promise<{
     }
   })
 
-  const lastUpdated = [stores, mains, categories, collections, breadcrumbs]
+  const lastUpdated = [
+    stores,
+    mains,
+    categories,
+    collections,
+    breadcrumbs,
+    products,
+  ]
     .flatMap((result) => result.docs.map((d) => d.updatedAt))
     .reduce<string | null>((max, d) => (max && max > d ? max : d), null)
 

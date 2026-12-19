@@ -46,7 +46,11 @@ export const breadcrumbRootId = (store: Pick<StoreSummary, "code">) =>
 /** Tree ids of the groups of collections in the breadcrumbs view. */
 export const placedGroupId = (b: Pick<BreadcrumbSummary, "id">) =>
   `${b.id}:placed`
+export const productsGroupId = (b: Pick<BreadcrumbSummary, "id">) =>
+  `${b.id}:products`
 export const underHomeId = (store: Pick<StoreSummary, "code">) =>
   `${breadcrumbRootId(store)}:home`
 export const unplacedId = (store: Pick<StoreSummary, "code">) =>
   `${breadcrumbRootId(store)}:unplaced`
+export const unplacedProductsId = (store: Pick<StoreSummary, "code">) =>
+  `${breadcrumbRootId(store)}:unplaced-products`

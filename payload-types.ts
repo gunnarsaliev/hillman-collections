@@ -72,6 +72,7 @@ export interface Config {
     categories: Category;
     'main-categories': MainCategory;
     breadcrumbs: Breadcrumb;
+    products: Product;
     stores: Store;
     users: User;
     'payload-mcp-api-keys': PayloadMcpApiKey;
@@ -93,6 +94,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     'main-categories': MainCategoriesSelect<false> | MainCategoriesSelect<true>;
     breadcrumbs: BreadcrumbsSelect<false> | BreadcrumbsSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
     stores: StoresSelect<false> | StoresSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
@@ -282,6 +284,24 @@ export interface Breadcrumb {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  title: string;
+  handle: string;
+  shopifyId: string;
+  productType?: string | null;
+  store: number | Store;
+  /**
+   * The breadcrumb level its product page's trail ends with. Usually the most specific one.
+   */
+  breadcrumb?: (number | null) | Breadcrumb;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -382,6 +402,20 @@ export interface PayloadMcpApiKey {
      */
     update?: boolean | null;
   };
+  products?: {
+    /**
+     * Allow clients to find products.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create products.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update products.
+     */
+    update?: boolean | null;
+  };
   stores?: {
     /**
      * Allow clients to find stores.
@@ -439,6 +473,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'breadcrumbs';
         value: number | Breadcrumb;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
       } | null)
     | ({
         relationTo: 'stores';
@@ -569,6 +607,20 @@ export interface BreadcrumbsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  title?: T;
+  handle?: T;
+  shopifyId?: T;
+  productType?: T;
+  store?: T;
+  breadcrumb?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "stores_select".
  */
 export interface StoresSelect<T extends boolean = true> {
@@ -632,6 +684,13 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         update?: T;
       };
   breadcrumbs?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+      };
+  products?:
     | T
     | {
         find?: T;

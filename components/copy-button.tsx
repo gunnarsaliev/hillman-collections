@@ -26,12 +26,14 @@ export function useCopy() {
   return { copied, copy }
 }
 
-/** A small button that copies the name shown next to it. */
+/** A small button that copies the name, or the slug, shown next to it. */
 export function CopyNameButton({
   name,
+  what = "name",
   className,
 }: {
   name: string
+  what?: "name" | "slug"
   className?: string
 }) {
   const { copied, copy } = useCopy()
@@ -39,8 +41,8 @@ export function CopyNameButton({
     <Button
       variant="ghost"
       size="icon-xs"
-      title={copied ? "Copied" : "Copy name"}
-      aria-label={copied ? `Copied ${name}` : `Copy name ${name}`}
+      title={copied ? "Copied" : `Copy ${what}`}
+      aria-label={copied ? `Copied ${name}` : `Copy ${what} ${name}`}
       onClick={() => copy(name)}
       className={cn("-my-1 text-muted-foreground", className)}
     >

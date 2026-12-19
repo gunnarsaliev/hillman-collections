@@ -1,6 +1,6 @@
 "use client"
 
-import { TriangleAlert } from "lucide-react"
+import { Package, TriangleAlert } from "lucide-react"
 
 import { ItemMenu } from "@/components/category-editor"
 import { CopyNameButton } from "@/components/copy-button"
@@ -10,13 +10,16 @@ import { Tree, TreeFile, TreeFolder } from "@/components/ui/file-tree"
 import {
   breadcrumbRootId,
   placedGroupId,
+  productsGroupId,
   trailOf,
   underHomeId,
   unplacedId,
+  unplacedProductsId,
 } from "@/lib/breadcrumbs"
 import type {
   BreadcrumbCollection,
   BreadcrumbSummary,
+  ProductSummary,
   StoreLanguage,
   StoreSummary,
 } from "@/lib/categories"
@@ -92,6 +95,54 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
       </TreeFile>
     ))
 
+  const productGroup = (
+    id: string,
+    name: string,
+    items: ProductSummary[],
+    level: number,
+    warning = false
+  ) =>
+    items.length > 0 && (
+      <TreeFolder
+        key={id}
+        level={level}
+        label={
+          <span className="text-muted-foreground">
+            {name} ({items.length})
+          </span>
+        }
+        meta={warning && <Warning>No breadcrumb</Warning>}
+        open={isOpen(id)}
+        onOpenChange={(o) => onToggle(id, o)}
+      >
+        {items.map((p) => (
+          <TreeFile
+            key={p.docId}
+            level={level + 1}
+            icon={<Package className="size-4 shrink-0 text-muted-foreground" />}
+          >
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="flex items-center gap-1">
+                <span className="truncate" title={p.title}>
+                  {p.title}
+                </span>
+                <CopyNameButton name={p.title} />
+              </span>
+              <span className="flex items-center gap-1">
+                <span
+                  className="truncate font-mono text-[11px] text-muted-foreground"
+                  title={p.handle}
+                >
+                  /{p.handle}
+                </span>
+                <CopyNameButton name={p.handle} what="slug" />
+              </span>
+            </span>
+          </TreeFile>
+        ))}
+      </TreeFolder>
+    )
+
   const group = (
     id: string,
     name: string,
@@ -121,7 +172,7 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
     parent: BreadcrumbSummary | null,
     language: StoreLanguage
   ) => {
-    const { id, children, placed } = breadcrumb
+    const { id, children, placed, products } = breadcrumb
     const depth = parent ? 2 : 1
     const name = (
       <EnglishTooltip
@@ -154,7 +205,7 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
         canAdd={!parent}
       />
     )
-    if (children.length === 0 && placed.length === 0)
+    if (children.length === 0 && placed.length === 0 && products.length === 0)
       return (
         <TreeFile key={id} level={depth}>
           <span className="flex min-w-0 flex-1 flex-col">
@@ -177,7 +228,7 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
         description={description}
         meta={
           <>
-            {children.length === 0 && (
+            {children.length === 0 && placed.length > 0 && (
               <span
                 className="shrink-0 rounded-full bg-muted px-1.5 font-mono text-[11px] text-muted-foreground tabular-nums"
                 title="Other collections placed here"
@@ -201,6 +252,12 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
               placed,
               depth + 1
             )}
+        {productGroup(
+          productsGroupId(breadcrumb),
+          "Products",
+          products,
+          depth + 1
+        )}
       </TreeFolder>
     )
   }
@@ -258,6 +315,13 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
                 1,
                 true
               )}
+            {productGroup(
+              unplacedProductsId(store),
+              "Products without a breadcrumb",
+              store.unplacedProducts,
+              1,
+              true
+            )}
           </TreeFolder>
         )
       })}

@@ -29,6 +29,11 @@ export const mcp = mcpPlugin({
       description:
         "Breadcrumb trails of each store, at most two levels (`parent`). Separate from the categories. `collection` is the Shopify collection a level links to; empty means that collection doesn't exist yet. Other collections are placed under a breadcrumb with their own `breadcrumb` field. `collectionPagesOnly` means it is never part of a product's trail. Never use sale, seasonal or camo-pattern collections.",
     },
+    products: {
+      enabled: { find: true, create: true, update: true },
+      description:
+        "Shopify products of each store. `breadcrumb` is the breadcrumb level their product page's trail ends with, usually the most specific one; never one with `collectionPagesOnly`.",
+    },
     stores: {
       enabled: { find: true, update: true },
       description:
