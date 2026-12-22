@@ -2,6 +2,7 @@ import type {
   BreadcrumbSummary,
   StoreLanguage,
   StoreSummary,
+  SubcategorySummary,
 } from "@/lib/categories"
 
 const HOME: Record<StoreLanguage, string> = {
@@ -54,3 +55,9 @@ export const unplacedId = (store: Pick<StoreSummary, "code">) =>
   `${breadcrumbRootId(store)}:unplaced`
 export const unplacedProductsId = (store: Pick<StoreSummary, "code">) =>
   `${breadcrumbRootId(store)}:unplaced-products`
+
+/** Tree ids of the groups of products in the list view. */
+export const subProductsId = (sub: Pick<SubcategorySummary, "id">) =>
+  `${sub.id}:products`
+export const uncategorizedProductsId = (store: Pick<StoreSummary, "code">) =>
+  `${store.code}:uncategorized-products`

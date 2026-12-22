@@ -32,7 +32,7 @@ export const mcp = mcpPlugin({
     products: {
       enabled: { find: true, create: true, update: true },
       description:
-        "Shopify products of each store. `breadcrumb` is the breadcrumb level their product page's trail ends with, usually the most specific one; never one with `collectionPagesOnly`.",
+        "Shopify products of each store. `breadcrumb` is the breadcrumb level their product page's trail ends with, usually the most specific one; never one with `collectionPagesOnly`. `category` is the category (of the same store) it is listed under.",
     },
     stores: {
       enabled: { find: true, update: true },

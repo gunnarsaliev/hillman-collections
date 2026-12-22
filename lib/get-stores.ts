@@ -71,6 +71,7 @@ export async function getStores(): Promise<{
           handle: true,
           store: true,
           breadcrumb: true,
+          category: true,
           updatedAt: true,
         },
         ...all,
@@ -103,6 +104,7 @@ export async function getStores(): Promise<{
     products.docs,
     (p) => p.breadcrumb ?? null
   )
+  const productsByCategory = groupBy(products.docs, (p) => p.category ?? null)
   const toProduct = (p: (typeof products.docs)[number]): ProductSummary => ({
     docId: p.id,
     title: p.title,
@@ -146,6 +148,9 @@ export async function getStores(): Promise<{
       unplacedProducts: (productsByBreadcrumb.get(null) ?? [])
         .filter((p) => p.store === store)
         .map(toProduct),
+      uncategorizedProducts: (productsByCategory.get(null) ?? [])
+        .filter((p) => p.store === store)
+        .map(toProduct),
       unplaced: unplaced.map(toBreadcrumbCollection),
       coverage: { placed: total - unplaced.length, total },
     }
@@ -173,6 +178,9 @@ export async function getStores(): Promise<{
                 breadcrumbId: (col.breadcrumb as number | null) ?? null,
                 underHome: Boolean(col.underHome),
               }))
+              .sort((a, b) => a.title.localeCompare(b.title, store.language)),
+            products: (productsByCategory.get(c.id) ?? [])
+              .map(toProduct)
               .sort((a, b) => a.title.localeCompare(b.title, store.language)),
           })
         )

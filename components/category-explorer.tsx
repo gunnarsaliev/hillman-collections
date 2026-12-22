@@ -10,13 +10,23 @@ import {
   ChevronsUpDown,
   List,
   Network,
+  Package,
   Search,
   X,
 } from "lucide-react"
 
-import { BreadcrumbTree, Trail } from "@/components/breadcrumb-tree"
+import {
+  BreadcrumbTree,
+  ProductGroup,
+  Trail,
+} from "@/components/breadcrumb-tree"
 import { CategoryEditor, ItemMenu } from "@/components/category-editor"
 import { CopyNameButton } from "@/components/copy-button"
+import {
+  ProductTable,
+  productRows,
+  rowMatches,
+} from "@/components/product-table"
 import { EnglishTooltip } from "@/components/english-tooltip"
 import { StoreBadge } from "@/components/store-badge"
 import { Button } from "@/components/ui/button"
@@ -26,7 +36,9 @@ import {
   breadcrumbRootId,
   placedGroupId,
   productsGroupId,
+  subProductsId,
   trailsByCollection,
+  uncategorizedProductsId,
   underHomeId,
   unplacedId,
   unplacedProductsId,
@@ -66,6 +78,7 @@ const VIEWS = [
   { id: "list", label: "List", icon: List },
   { id: "graph", label: "Graph", icon: Network },
   { id: "breadcrumbs", label: "Breadcrumbs", icon: ChevronRight },
+  { id: "products", label: "Products", icon: Package },
 ] as const
 
 const STATUSES = [
@@ -120,6 +133,18 @@ export function CategoryExplorer({
   // Apply store + text filters; a search keeps only the branches that match.
   const filtered = React.useMemo(() => {
     const filtering = q !== "" || onlyBreadcrumbs || status === "inactive"
+    // Products have no status or place of their own, so those filters hide them.
+    const showProducts = !onlyBreadcrumbs && status !== "inactive"
+    const productsMatching = (items: ProductSummary[], all: boolean) =>
+      !showProducts
+        ? []
+        : all
+          ? items
+          : items.filter(
+              (p) =>
+                p.title.toLowerCase().includes(q) ||
+                p.handle.toLowerCase().includes(q)
+            )
     const statusMatches = (c: CollectionSummary) =>
       status === "all" || c.inactive === (status === "inactive")
     return stores
@@ -150,6 +175,12 @@ export function CategoryExplorer({
             const subcategories = cat.subcategories
               .map((sub) => ({
                 ...sub,
+                products: productsMatching(
+                  sub.products,
+                  catMatches ||
+                    sub.name.toLowerCase().includes(q) ||
+                    sub.nameEn.toLowerCase().includes(q)
+                ),
                 // Keep new categories in view, but not ones emptied by the status filter.
                 isNew: sub.collections.length === 0,
                 collections: sub.collections.filter(
@@ -162,6 +193,7 @@ export function CategoryExplorer({
               .filter(
                 (sub) =>
                   sub.collections.length > 0 ||
+                  sub.products.length > 0 ||
                   (sub.isNew &&
                     !onlyBreadcrumbs &&
                     status !== "inactive" &&
@@ -178,9 +210,18 @@ export function CategoryExplorer({
             (cat) => cat.subcategories.length > 0 || (cat.isNew && !filtering)
           )
         const count = categories.reduce((n, c) => n + c.count, 0)
-        return { ...store, categories, count }
+        const uncategorizedProducts = productsMatching(
+          store.uncategorizedProducts,
+          false
+        )
+        return { ...store, categories, count, uncategorizedProducts }
       })
-      .filter((store) => !filtering || store.categories.length > 0)
+      .filter(
+        (store) =>
+          !filtering ||
+          store.categories.length > 0 ||
+          store.uncategorizedProducts.length > 0
+      )
   }, [stores, activeStores, q, onlyBreadcrumbs, trails, status])
 
   // The breadcrumbs view: a match keeps the levels above it and everything below it.
@@ -229,6 +270,18 @@ export function CategoryExplorer({
     (b) => b.collection?.inactive
   ).length
 
+  const products = React.useMemo(
+    () =>
+      productRows(
+        stores.filter((store) => activeStores.has(store.code))
+      ).filter((row) => q === "" || rowMatches(row, q)),
+    [stores, activeStores, q]
+  )
+  const totalProducts = React.useMemo(
+    () => productRows(stores).length,
+    [stores]
+  )
+
   const visibleCount = filtered.reduce((n, c) => n + c.count, 0)
   const searching = q !== ""
 
@@ -236,9 +289,10 @@ export function CategoryExplorer({
     () =>
       filtered.flatMap((store) => [
         store.code,
+        uncategorizedProductsId(store),
         ...store.categories.flatMap((c) => [
           c.id,
-          ...c.subcategories.map((s) => s.id),
+          ...c.subcategories.flatMap((s) => [s.id, subProductsId(s)]),
         ]),
       ]),
     [filtered]
@@ -390,7 +444,7 @@ export function CategoryExplorer({
                 </button>
               )}
             </label>
-            {view !== "breadcrumbs" && (
+            {(view === "list" || view === "graph") && (
               <div
                 role="group"
                 aria-label="Online Store status"
@@ -414,7 +468,7 @@ export function CategoryExplorer({
                 ))}
               </div>
             )}
-            {view !== "breadcrumbs" && (
+            {(view === "list" || view === "graph") && (
               <Button
                 variant={onlyBreadcrumbs ? "default" : "outline"}
                 size="sm"
@@ -425,26 +479,36 @@ export function CategoryExplorer({
                 {onlyBreadcrumbs && <Check />} In breadcrumbs
               </Button>
             )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                setOpen(new Set([...allIds, ...breadcrumbIds(stores)]))
-              }
-            >
-              <ChevronsUpDown /> Expand all
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setOpen(new Set())}
-            >
-              <ChevronsDownUp /> Collapse all
-            </Button>
+            {view !== "products" && (
+              <>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setOpen(new Set([...allIds, ...breadcrumbIds(stores)]))
+                  }
+                >
+                  <ChevronsUpDown /> Expand all
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setOpen(new Set())}
+                >
+                  <ChevronsDownUp /> Collapse all
+                </Button>
+              </>
+            )}
           </div>
 
           <p className="text-xs text-muted-foreground">
-            {view === "breadcrumbs" ? (
+            {view === "products" ? (
+              <>
+                Showing {products.length} of {totalProducts} products
+                {products.some((r) => !r.sub) &&
+                  `, ${products.filter((r) => !r.sub).length} without a category`}
+              </>
+            ) : view === "breadcrumbs" ? (
               <>
                 {visibleBreadcrumbs.length} breadcrumbs
                 {missing > 0 && `, ${missing} without a collection`}
@@ -466,7 +530,18 @@ export function CategoryExplorer({
                 : "relative left-1/2 w-[calc(100vw-3rem)] -translate-x-1/2 overflow-hidden"
             )}
           >
-            {view === "breadcrumbs" ? (
+            {view === "products" ? (
+              products.length === 0 ? (
+                <p className="p-6 text-center text-sm text-muted-foreground">
+                  No products match.
+                </p>
+              ) : (
+                <ProductTable
+                  rows={products}
+                  showStore={activeStores.size > 1}
+                />
+              )
+            ) : view === "breadcrumbs" ? (
               breadcrumbStores.length === 0 ? (
                 <p className="p-6 text-center text-sm text-muted-foreground">
                   No breadcrumbs match.
@@ -558,11 +633,12 @@ export function CategoryExplorer({
                             open={isOpen(sub.id)}
                             onOpenChange={(o) => toggle(sub.id, o)}
                           >
-                            {sub.collections.length === 0 && (
-                              <li className="py-1 pl-20 text-xs text-muted-foreground">
-                                No collections yet
-                              </li>
-                            )}
+                            {sub.collections.length === 0 &&
+                              sub.products.length === 0 && (
+                                <li className="py-1 pl-20 text-xs text-muted-foreground">
+                                  No collections yet
+                                </li>
+                              )}
                             {sub.collections.map((c) => (
                               <TreeFile key={c.id} level={3}>
                                 <span className="flex min-w-0 flex-1 flex-col">
@@ -603,10 +679,29 @@ export function CategoryExplorer({
                                 />
                               </TreeFile>
                             ))}
+                            <ProductGroup
+                              name="Products"
+                              items={sub.products}
+                              level={3}
+                              open={isOpen(subProductsId(sub))}
+                              onOpenChange={(o) =>
+                                toggle(subProductsId(sub), o)
+                              }
+                            />
                           </TreeFolder>
                         ))}
                       </TreeFolder>
                     ))}
+                    <ProductGroup
+                      name="Products without a category"
+                      items={store.uncategorizedProducts}
+                      level={1}
+                      warning="No category"
+                      open={isOpen(uncategorizedProductsId(store))}
+                      onOpenChange={(o) =>
+                        toggle(uncategorizedProductsId(store), o)
+                      }
+                    />
                   </TreeFolder>
                 ))}
               </Tree>

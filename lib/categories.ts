@@ -27,6 +27,8 @@ export type SubcategorySummary = {
   /** True for the "All …" entry, which repeats every collection of its main category. */
   isAll: boolean
   collections: CollectionSummary[]
+  /** Products listed under it. "All …" entries don't repeat those of other categories. */
+  products: ProductSummary[]
 }
 
 export type CategorySummary = {
@@ -79,6 +81,8 @@ export type StoreSummary = {
   unplaced: BreadcrumbCollection[]
   /** Products without a breadcrumb, e.g. because theirs was deleted. */
   unplacedProducts: ProductSummary[]
+  /** Products without a category. */
+  uncategorizedProducts: ProductSummary[]
   /** How many collections are not inactive, and how many of those have a place. */
   coverage: { placed: number; total: number }
 }

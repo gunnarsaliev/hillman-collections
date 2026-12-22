@@ -35,7 +35,7 @@ export function Trail({ items }: { items: string[] }) {
   )
 }
 
-function Warning({ title, children }: React.ComponentProps<"span">) {
+export function Warning({ title, children }: React.ComponentProps<"span">) {
   return (
     <span
       title={title}
@@ -43,6 +43,65 @@ function Warning({ title, children }: React.ComponentProps<"span">) {
     >
       <TriangleAlert className="size-3.5" /> {children}
     </span>
+  )
+}
+
+/** A folder of products, left out when there are none. */
+export function ProductGroup({
+  name,
+  items,
+  level,
+  warning,
+  open,
+  onOpenChange,
+}: {
+  name: string
+  items: ProductSummary[]
+  level: number
+  /** Shown next to the name, for products that lack something. */
+  warning?: React.ReactNode
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  if (items.length === 0) return null
+  return (
+    <TreeFolder
+      level={level}
+      label={
+        <span className="text-muted-foreground">
+          {name} ({items.length})
+        </span>
+      }
+      meta={warning && <Warning>{warning}</Warning>}
+      open={open}
+      onOpenChange={onOpenChange}
+    >
+      {items.map((p) => (
+        <TreeFile
+          key={p.docId}
+          level={level + 1}
+          icon={<Package className="size-4 shrink-0 text-muted-foreground" />}
+        >
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="flex items-center gap-1">
+              <span className="truncate" title={p.title}>
+                {p.title}
+              </span>
+              <CopyNameButton name={p.title} />
+            </span>
+            <span className="flex items-center gap-1">
+              <span
+                className="truncate font-mono text-[11px] text-muted-foreground"
+                title={p.handle}
+              >
+                /{p.handle}
+              </span>
+              <CopyNameButton name={p.handle} what="slug" />
+            </span>
+          </span>
+        </TreeFile>
+      ))}
+    </TreeFolder>
   )
 }
 
@@ -101,47 +160,17 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
     items: ProductSummary[],
     level: number,
     warning = false
-  ) =>
-    items.length > 0 && (
-      <TreeFolder
-        key={id}
-        level={level}
-        label={
-          <span className="text-muted-foreground">
-            {name} ({items.length})
-          </span>
-        }
-        meta={warning && <Warning>No breadcrumb</Warning>}
-        open={isOpen(id)}
-        onOpenChange={(o) => onToggle(id, o)}
-      >
-        {items.map((p) => (
-          <TreeFile
-            key={p.docId}
-            level={level + 1}
-            icon={<Package className="size-4 shrink-0 text-muted-foreground" />}
-          >
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="flex items-center gap-1">
-                <span className="truncate" title={p.title}>
-                  {p.title}
-                </span>
-                <CopyNameButton name={p.title} />
-              </span>
-              <span className="flex items-center gap-1">
-                <span
-                  className="truncate font-mono text-[11px] text-muted-foreground"
-                  title={p.handle}
-                >
-                  /{p.handle}
-                </span>
-                <CopyNameButton name={p.handle} what="slug" />
-              </span>
-            </span>
-          </TreeFile>
-        ))}
-      </TreeFolder>
-    )
+  ) => (
+    <ProductGroup
+      key={id}
+      name={name}
+      items={items}
+      level={level}
+      warning={warning && "No breadcrumb"}
+      open={isOpen(id)}
+      onOpenChange={(o) => onToggle(id, o)}
+    />
+  )
 
   const group = (
     id: string,

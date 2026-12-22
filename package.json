@@ -16,7 +16,8 @@
     "cms:import": "payload run scripts/import-to-payload.ts",
     "cms:import-breadcrumbs": "payload run scripts/import-breadcrumbs.ts",
     "cms:import-status": "payload run scripts/import-status.ts",
-    "cms:import-products": "payload run scripts/import-products.ts"
+    "cms:import-products": "payload run scripts/import-products.ts",
+    "cms:categorize-products": "payload run scripts/categorize-products.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

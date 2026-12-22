@@ -2,7 +2,8 @@
  * Loads data/products/<store code>.json into Payload. Run with: pnpm cms:import-products
  *
  * Each product is placed under the breadcrumb named in "Breadcrumb", so run
- * `pnpm cms:import-breadcrumbs` first. Products that are already in Payload (by Shopify
+ * `pnpm cms:import-breadcrumbs` first. Its category is the one of its breadcrumb's
+ * collection (see lib/product-category.ts). Products that are already in Payload (by Shopify
  * ID) are skipped, so it never overwrites edits.
  */
 import { readdir, readFile } from "node:fs/promises"
@@ -18,6 +19,7 @@ import {
 } from "payload"
 
 import type { StoreCode } from "../lib/categories"
+import { categoryFinder } from "../lib/product-category"
 
 type Row = {
   "Product ID": string
@@ -44,21 +46,30 @@ for (const file of (await readdir(dir)).filter((f) => f.endsWith(".json"))) {
   const store = stores[0]
   if (!store) throw new Error(`Store ${code} is not in Payload.`)
 
-  const [{ docs: breadcrumbs }, { docs: existing }] = await Promise.all([
-    payload.find({
-      collection: "breadcrumbs",
-      where: { store: { equals: store.id } },
-      pagination: false,
-      depth: 0,
-    }),
-    payload.find({
-      collection: "products",
-      where: { store: { equals: store.id } },
-      select: { shopifyId: true },
-      pagination: false,
-      depth: 0,
-    }),
-  ])
+  const [{ docs: breadcrumbs }, { docs: existing }, { docs: collections }] =
+    await Promise.all([
+      payload.find({
+        collection: "breadcrumbs",
+        where: { store: { equals: store.id } },
+        pagination: false,
+        depth: 0,
+      }),
+      payload.find({
+        collection: "products",
+        where: { store: { equals: store.id } },
+        select: { shopifyId: true },
+        pagination: false,
+        depth: 0,
+      }),
+      payload.find({
+        collection: "shopify-collections",
+        where: { store: { equals: store.id } },
+        select: { category: true },
+        pagination: false,
+        depth: 0,
+      }),
+    ])
+  const categoryOf = categoryFinder(breadcrumbs, collections)
   const breadcrumbByName = new Map(breadcrumbs.map((b) => [b.name, b.id]))
   const known = new Set(existing.map((p) => p.shopifyId))
   const rowsToAdd = rows.filter((row) => !known.has(row["Product ID"]))
@@ -81,6 +92,7 @@ for (const file of (await readdir(dir)).filter((f) => f.endsWith(".json"))) {
           productType: row["Product Type"] || undefined,
           store: store.id,
           breadcrumb,
+          category: categoryOf(breadcrumb),
         },
         depth: 0,
         req,

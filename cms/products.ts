@@ -12,7 +12,7 @@ export const Products: CollectionConfig = {
   admin: {
     group: "Catalog",
     useAsTitle: "title",
-    defaultColumns: ["title", "handle", "store", "breadcrumb"],
+    defaultColumns: ["title", "handle", "store", "category", "breadcrumb"],
   },
   defaultSort: "title",
   hooks: {
@@ -20,6 +20,19 @@ export const Products: CollectionConfig = {
       async ({ data, originalDoc, req }) => {
         // An update may contain only some of the fields.
         const doc = { ...originalDoc, ...data }
+        if (doc.category && doc.category !== originalDoc?.category) {
+          const category = await req.payload.findByID({
+            collection: "categories",
+            id: doc.category,
+            depth: 1,
+            joins: false,
+            req,
+          })
+          const main = category.mainCategory
+          const store = typeof main === "object" ? main.store : undefined
+          if ((typeof store === "object" ? store?.id : store) !== doc.store)
+            throw refuse("Choose a category of the same store.")
+        }
         if (!doc.breadcrumb || doc.breadcrumb === originalDoc?.breadcrumb)
           return data
         const breadcrumb = await req.payload.findByID({
@@ -57,6 +70,20 @@ export const Products: CollectionConfig = {
       required: true,
       // Its breadcrumb belongs to the same store, so it cannot move.
       access: { update: () => false },
+    },
+    {
+      name: "category",
+      type: "relationship",
+      relationTo: "categories",
+      admin: {
+        description:
+          "The subcategory it is listed under. Filled from its breadcrumb's collection.",
+      },
+      // Only categories of the product's own store.
+      filterOptions: ({ data }) =>
+        data?.store
+          ? { "mainCategory.store": { equals: data.store?.id ?? data.store } }
+          : true,
     },
     {
       name: "breadcrumb",

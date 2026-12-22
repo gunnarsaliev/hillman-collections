@@ -710,6 +710,12 @@ function DeleteForm({
           0
         )
       : 0
+  const categorized =
+    place.type === "main"
+      ? place.main.subcategories.reduce((n, s) => n + s.products.length, 0)
+      : place.type === "category"
+        ? place.category.products.length
+        : 0
 
   return (
     <>
@@ -726,6 +732,8 @@ function DeleteForm({
             ` ${plural(placed, "collection", "collections")} placed there will be kept, but without a place in the breadcrumbs.`}
           {products > 0 &&
             ` Its ${plural(products, "product", "products")} will be kept, but without a breadcrumb.`}
+          {categorized > 0 &&
+            ` Its ${plural(categorized, "product", "products")} will be kept, but without a category.`}
         </DialogDescription>
       </DialogHeader>
       <FormError error={error} />
