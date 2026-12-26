@@ -13,6 +13,8 @@ import type {
   SubcategorySummary,
 } from "@/lib/categories"
 
+const idOf = (v: number | { id: number }) => (typeof v === "object" ? v.id : v)
+
 /** Groups items by key, keeping their order. */
 function groupBy<T>(items: T[], key: (item: T) => unknown) {
   const groups = new Map<unknown, T[]>()
@@ -71,7 +73,7 @@ export async function getStores(): Promise<{
           handle: true,
           store: true,
           breadcrumb: true,
-          category: true,
+          categories: true,
           updatedAt: true,
         },
         ...all,
@@ -104,7 +106,15 @@ export async function getStores(): Promise<{
     products.docs,
     (p) => p.breadcrumb ?? null
   )
-  const productsByCategory = groupBy(products.docs, (p) => p.category ?? null)
+  // A product is listed under each of its categories.
+  const productsByCategory = groupBy(
+    products.docs.flatMap((p) =>
+      p.categories?.length
+        ? p.categories.map((category) => ({ ...p, category: idOf(category) }))
+        : [{ ...p, category: null as number | null }]
+    ),
+    (p) => p.category
+  )
   const toProduct = (p: (typeof products.docs)[number]): ProductSummary => ({
     docId: p.id,
     title: p.title,

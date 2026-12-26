@@ -294,11 +294,11 @@ export interface Product {
   productType?: string | null;
   store: number | Store;
   /**
-   * The subcategory it is listed under. Filled from its breadcrumb's collection.
+   * The subcategories it is listed under in the list view. It can be in more than one.
    */
-  category?: (number | null) | Category;
+  categories?: (number | Category)[] | null;
   /**
-   * The breadcrumb level its product page's trail ends with. Usually the most specific one.
+   * The second breadcrumb level its product page's trail ends with. A product is on one level only.
    */
   breadcrumb?: (number | null) | Breadcrumb;
   updatedAt: string;
@@ -619,7 +619,7 @@ export interface ProductsSelect<T extends boolean = true> {
   shopifyId?: T;
   productType?: T;
   store?: T;
-  category?: T;
+  categories?: T;
   breadcrumb?: T;
   updatedAt?: T;
   createdAt?: T;

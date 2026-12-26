@@ -2,7 +2,8 @@
  * Gives each product without a category the one of its breadcrumb's collection (or of
  * its parent breadcrumb's collection). Run with: pnpm cms:categorize-products
  *
- * Products that already have a category are skipped, so it never overwrites edits.
+ * Products that already have one or more categories are skipped, so it never
+ * overwrites edits.
  */
 import config from "@payload-config"
 import {
@@ -23,7 +24,7 @@ const [
   { docs: stores },
   { docs: breadcrumbs },
   { docs: collections },
-  { docs: products },
+  { docs: allProducts },
 ] = await Promise.all([
   payload.find({ collection: "stores", sort: "order", ...all }),
   payload.find({ collection: "breadcrumbs", ...all }),
@@ -34,13 +35,18 @@ const [
   }),
   payload.find({
     collection: "products",
-    where: { category: { exists: false } },
-    select: { title: true, store: true, breadcrumb: true },
+    select: { title: true, store: true, breadcrumb: true, categories: true },
     sort: "title",
     ...all,
   }),
 ])
+const products = allProducts.filter((p) => !p.categories?.length)
 const categoryOf = categoryFinder(breadcrumbs, collections)
+
+if (products.length === 0) {
+  console.log("No products without a category, nothing to do.")
+  process.exit(0)
+}
 
 const req = await createLocalReq({}, payload)
 try {
@@ -58,7 +64,7 @@ try {
       await payload.update({
         collection: "products",
         id: product.id,
-        data: { category },
+        data: { categories: [category] },
         depth: 0,
         req,
       })

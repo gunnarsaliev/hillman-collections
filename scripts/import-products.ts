@@ -92,7 +92,7 @@ for (const file of (await readdir(dir)).filter((f) => f.endsWith(".json"))) {
           productType: row["Product Type"] || undefined,
           store: store.id,
           breadcrumb,
-          category: categoryOf(breadcrumb),
+          categories: [categoryOf(breadcrumb)].filter((c) => c !== null),
         },
         depth: 0,
         req,

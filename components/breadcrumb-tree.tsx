@@ -1,19 +1,25 @@
 "use client"
 
+import * as React from "react"
 import { Package, TriangleAlert } from "lucide-react"
 
 import { ItemMenu } from "@/components/category-editor"
 import { CopyNameButton } from "@/components/copy-button"
 import { EnglishTooltip } from "@/components/english-tooltip"
 import { StoreBadge } from "@/components/store-badge"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Tree, TreeFile, TreeFolder } from "@/components/ui/file-tree"
 import {
   breadcrumbRootId,
-  placedGroupId,
   productsGroupId,
   trailOf,
-  underHomeId,
-  unplacedId,
+  type TrailItem,
   unplacedProductsId,
 } from "@/lib/breadcrumbs"
 import type {
@@ -35,6 +41,46 @@ export function Trail({ items }: { items: string[] }) {
   )
 }
 
+/**
+ * A category trail, e.g. Home › Hunting Clothing › Hunting Jackets, with the English
+ * names on hover. `copy` adds a button to copy the name of each category.
+ */
+export function CategoryTrail({
+  items,
+  copy = false,
+  className,
+}: {
+  items: TrailItem[]
+  copy?: boolean
+  className?: string
+}) {
+  return (
+    <Breadcrumb className={className}>
+      <BreadcrumbList className="text-[11px]">
+        {items.map((item, i) => {
+          const last = i === items.length - 1
+          const name = (
+            <EnglishTooltip
+              name={item.name}
+              nameEn={item.nameEn}
+              className="truncate"
+            />
+          )
+          return (
+            <React.Fragment key={i}>
+              {i > 0 && <BreadcrumbSeparator />}
+              <BreadcrumbItem>
+                {last ? <BreadcrumbPage>{name}</BreadcrumbPage> : name}
+                {copy && i > 0 && <CopyNameButton name={item.name} />}
+              </BreadcrumbItem>
+            </React.Fragment>
+          )
+        })}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+
 export function Warning({ title, children }: React.ComponentProps<"span">) {
   return (
     <span
@@ -43,6 +89,44 @@ export function Warning({ title, children }: React.ComponentProps<"span">) {
     >
       <TriangleAlert className="size-3.5" /> {children}
     </span>
+  )
+}
+
+/** A product with its slug. */
+export function ProductFile({
+  product: p,
+  level,
+  meta,
+}: {
+  product: Pick<ProductSummary, "title" | "handle">
+  level: number
+  /** Shown at the end of the row. */
+  meta?: React.ReactNode
+}) {
+  return (
+    <TreeFile
+      level={level}
+      icon={<Package className="size-4 shrink-0 text-muted-foreground" />}
+    >
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="flex items-center gap-1">
+          <span className="truncate" title={p.title}>
+            {p.title}
+          </span>
+          <CopyNameButton name={p.title} />
+        </span>
+        <span className="flex items-center gap-1">
+          <span
+            className="truncate font-mono text-[11px] text-muted-foreground"
+            title={p.handle}
+          >
+            /{p.handle}
+          </span>
+          <CopyNameButton name={p.handle} what="slug" />
+        </span>
+      </span>
+      {meta}
+    </TreeFile>
   )
 }
 
@@ -77,35 +161,18 @@ export function ProductGroup({
       onOpenChange={onOpenChange}
     >
       {items.map((p) => (
-        <TreeFile
-          key={p.docId}
-          level={level + 1}
-          icon={<Package className="size-4 shrink-0 text-muted-foreground" />}
-        >
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="flex items-center gap-1">
-              <span className="truncate" title={p.title}>
-                {p.title}
-              </span>
-              <CopyNameButton name={p.title} />
-            </span>
-            <span className="flex items-center gap-1">
-              <span
-                className="truncate font-mono text-[11px] text-muted-foreground"
-                title={p.handle}
-              >
-                /{p.handle}
-              </span>
-              <CopyNameButton name={p.handle} what="slug" />
-            </span>
-          </span>
-        </TreeFile>
+        <ProductFile key={p.docId} product={p} level={level + 1} />
       ))}
     </TreeFolder>
   )
 }
 
-function Link({ collection }: Pick<BreadcrumbSummary, "collection">) {
+/** The collection a level links to, with a warning if it is missing or inactive. */
+export function CollectionLink({
+  collection,
+}: {
+  collection: Omit<BreadcrumbCollection, "docId"> | null
+}) {
   if (!collection) return <Warning>Collection missing</Warning>
   return (
     <>
@@ -131,77 +198,16 @@ type Props = {
 }
 
 /**
- * The breadcrumb levels of each store, with the trail its products would show and the
- * other collection pages placed under each level.
+ * The breadcrumb trails of each store: main level › sub-level › products. A product is
+ * on one sub-level only.
  */
 export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
-  const collections = (items: BreadcrumbCollection[], level: number) =>
-    items.map((c) => (
-      <TreeFile key={c.docId} level={level}>
-        <span className="flex min-w-0 flex-1 items-center gap-1">
-          <span className="truncate" title={c.title}>
-            {c.title}
-          </span>
-          <CopyNameButton name={c.title} />
-        </span>
-        <Link collection={c} />
-        <ItemMenu
-          target={{ type: "collection", docId: c.docId }}
-          name={c.title}
-          slug={c.handle}
-          className="-my-1 -mr-1"
-        />
-      </TreeFile>
-    ))
-
-  const productGroup = (
-    id: string,
-    name: string,
-    items: ProductSummary[],
-    level: number,
-    warning = false
-  ) => (
-    <ProductGroup
-      key={id}
-      name={name}
-      items={items}
-      level={level}
-      warning={warning && "No breadcrumb"}
-      open={isOpen(id)}
-      onOpenChange={(o) => onToggle(id, o)}
-    />
-  )
-
-  const group = (
-    id: string,
-    name: string,
-    items: BreadcrumbCollection[],
-    level: number,
-    warning = false
-  ) =>
-    items.length > 0 && (
-      <TreeFolder
-        key={id}
-        level={level}
-        label={
-          <span className="text-muted-foreground">
-            {name} ({items.length})
-          </span>
-        }
-        meta={warning && <Warning>No breadcrumb</Warning>}
-        open={isOpen(id)}
-        onOpenChange={(o) => onToggle(id, o)}
-      >
-        {collections(items, level + 1)}
-      </TreeFolder>
-    )
-
   const level = (
     breadcrumb: BreadcrumbSummary,
     parent: BreadcrumbSummary | null,
     language: StoreLanguage
   ) => {
-    const { id, children, placed, products } = breadcrumb
+    const { id, children, products } = breadcrumb
     const depth = parent ? 2 : 1
     const name = (
       <EnglishTooltip
@@ -216,8 +222,7 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
         Only for collection pages
       </span>
     ) : (
-      // Products belong to the most specific level.
-      children.length === 0 && (
+      parent && (
         <Trail
           items={[...trailOf(breadcrumb, parent, language), "[Product name]"]}
         />
@@ -234,7 +239,10 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
         canAdd={!parent}
       />
     )
-    if (children.length === 0 && placed.length === 0 && products.length === 0)
+    const count = parent
+      ? products.length
+      : children.reduce((n, c) => n + c.products.length, 0) + products.length
+    if (children.length === 0 && products.length === 0)
       return (
         <TreeFile key={id} level={depth}>
           <span className="flex min-w-0 flex-1 flex-col">
@@ -244,7 +252,12 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
             </span>
             {description}
           </span>
-          <Link collection={breadcrumb.collection} />
+          {!parent && (
+            <span className="shrink-0 text-[11px] text-muted-foreground">
+              No sub-levels
+            </span>
+          )}
+          <CollectionLink collection={breadcrumb.collection} />
           {menu}
         </TreeFile>
       )
@@ -257,15 +270,13 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
         description={description}
         meta={
           <>
-            {children.length === 0 && placed.length > 0 && (
-              <span
-                className="shrink-0 rounded-full bg-muted px-1.5 font-mono text-[11px] text-muted-foreground tabular-nums"
-                title="Other collections placed here"
-              >
-                +{placed.length}
-              </span>
-            )}
-            <Link collection={breadcrumb.collection} />
+            <span
+              className="shrink-0 rounded-full bg-muted px-1.5 font-mono text-[11px] text-muted-foreground tabular-nums"
+              title="Products"
+            >
+              {count}
+            </span>
+            <CollectionLink collection={breadcrumb.collection} />
           </>
         }
         actions={menu}
@@ -273,19 +284,20 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
         onOpenChange={(o) => onToggle(id, o)}
       >
         {children.map((child) => level(child, breadcrumb, language))}
-        {children.length === 0
-          ? collections(placed, depth + 1)
-          : group(
-              placedGroupId(breadcrumb),
-              "Other collections",
-              placed,
-              depth + 1
-            )}
-        {productGroup(
-          productsGroupId(breadcrumb),
-          "Products",
-          products,
-          depth + 1
+        {parent ? (
+          products.map((p) => (
+            <ProductFile key={p.docId} product={p} level={depth + 1} />
+          ))
+        ) : (
+          // Products belong on a sub-level, never on a main level.
+          <ProductGroup
+            name="Products on the main level"
+            items={products}
+            level={depth + 1}
+            warning="Needs a sub-level"
+            open={isOpen(productsGroupId(breadcrumb))}
+            onOpenChange={(o) => onToggle(productsGroupId(breadcrumb), o)}
+          />
         )}
       </TreeFolder>
     )
@@ -295,9 +307,16 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
     <Tree>
       {stores.map((store) => {
         const rootId = breadcrumbRootId(store)
-        const { coverage } = store
-        const started =
-          store.breadcrumbs.length > 0 || store.coverage.placed > 0
+        const placed = store.breadcrumbs.reduce(
+          (n, b) => n + b.children.reduce((m, c) => m + c.products.length, 0),
+          0
+        )
+        const total =
+          placed +
+          store.breadcrumbs.reduce(
+            (n, b) => n + b.products.length,
+            store.unplacedProducts.length
+          )
         return (
           <TreeFolder
             key={store.code}
@@ -309,9 +328,9 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
             }
             labelAction={<CopyNameButton name={store.name} />}
             meta={
-              started && (
+              total > 0 && (
                 <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
-                  {coverage.placed} of {coverage.total} active placed
+                  {placed} of {total} products placed
                 </span>
               )
             }
@@ -324,33 +343,20 @@ export function BreadcrumbTree({ stores, isOpen, onToggle }: Props) {
             open={isOpen(rootId)}
             onOpenChange={(o) => onToggle(rootId, o)}
           >
-            {!started && (
+            {store.breadcrumbs.length === 0 && (
               <li className="py-1 pl-12 text-xs text-muted-foreground">
                 No breadcrumbs yet
               </li>
             )}
             {store.breadcrumbs.map((top) => level(top, null, store.language))}
-            {group(
-              underHomeId(store),
-              "Directly under Home",
-              store.underHome,
-              1
-            )}
-            {started &&
-              group(
-                unplacedId(store),
-                "Not placed yet",
-                store.unplaced,
-                1,
-                true
-              )}
-            {productGroup(
-              unplacedProductsId(store),
-              "Products without a breadcrumb",
-              store.unplacedProducts,
-              1,
-              true
-            )}
+            <ProductGroup
+              name="Products without a breadcrumb"
+              items={store.unplacedProducts}
+              level={1}
+              warning="No breadcrumb"
+              open={isOpen(unplacedProductsId(store))}
+              onOpenChange={(o) => onToggle(unplacedProductsId(store), o)}
+            />
           </TreeFolder>
         )
       })}

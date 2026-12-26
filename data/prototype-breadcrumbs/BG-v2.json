@@ -1,0 +1,578 @@
+{
+  "store": "BG",
+  "breadcrumbs": [
+    {
+      "name": "Ловни якета",
+      "nameEn": "Hunting Jackets",
+      "collection": {
+        "title": "Ловни якета",
+        "handle": "zimni-lovni-yaketa-izolaciya-puh",
+        "inactive": false
+      },
+      "children": [
+        {
+          "name": "Зимни ловни якета",
+          "nameEn": "Insulated Hunting Jackets",
+          "collection": {
+            "title": "Зимни ловни якета",
+            "handle": "zimni-lovni-yaketa",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "4IL 1000 FP ALPHA - Най-лекото пухено ловно яке в света",
+              "handle": "4il-mzhko-lovno-puheno-yake-damsko-kompaktno-leko"
+            },
+            {
+              "title": "Зимно ловно яке - непромокаемо | AlphaShell 6OL",
+              "handle": "zimno-lovno-yake"
+            },
+            {
+              "title": "Камуфлажно яке за лов - зимно | AlphaShell 6OL",
+              "handle": "kamuflazhno-lovno-yake-zimno"
+            },
+            {
+              "title": "Фюжън ловно яке",
+              "handle": "waterproof-hunting-jacket"
+            },
+            {
+              "title": "Фюжън ловно яке 3DX",
+              "handle": "camo-hunting-jacket"
+            }
+          ]
+        },
+        {
+          "name": "Водоустойчиви ловни якета",
+          "nameEn": "Waterproof Hunting Jackets",
+          "collection": {
+            "title": "Водоустойчиви ловни якета",
+            "handle": "lovni-yaketa-za-lov",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "Водоустойчиво яке за лов | AlphaShell 5WL",
+              "handle": "vodoustoichivo-lovno-yake"
+            },
+            {
+              "title": "Камуфлажно яке за лов - водоустойчиво | AlphaShell 5WL",
+              "handle": "kamuflazhno-lovno-yake-vodoustoichivo"
+            }
+          ]
+        },
+        {
+          "name": "Софтшел якета и полари",
+          "nameEn": "Softshell & Fleece Jackets",
+          "collection": {
+            "title": "Софтшел якета и полари за лов",
+            "handle": "lovno-obleklo-polareni-bluzi-softshell-yaketa",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "ЛОВНО ЯКЕ СОФТШЕЛ ARGO®",
+              "handle": "argo-shell"
+            },
+            {
+              "title": "Мъжки суитшърт от мериносова вълна за лов | 3ML",
+              "handle": "loven-mazhki-suitshart-merinosova-valna"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ловни панталони",
+      "nameEn": "Hunting Pants",
+      "collection": {
+        "title": "Ловни панталони",
+        "handle": "lovni-pantaloni",
+        "inactive": false
+      },
+      "children": [
+        {
+          "name": "Зимни ловни панталони",
+          "nameEn": "Insulated Hunting Pants",
+          "collection": {
+            "title": "Зимни ловни панталони и гащеризони",
+            "handle": "zimni-lovni-pantaloni",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "Зимен ловен панталон - водоустойчив | AlphaShell 6OL",
+              "handle": "zimen-loven-pantalon"
+            },
+            {
+              "title": "Камуфлажен панталон за лов - зимен | AlphaShell 6OL",
+              "handle": "kamuflazhen-loven-pantalon-zimen"
+            },
+            {
+              "title": "Ловни панталони Фюжън",
+              "handle": "waterproof-hunting-pants"
+            },
+            {
+              "title": "Ловни панталони Фюжън 3DX",
+              "handle": "camo-hunting-pants"
+            }
+          ]
+        },
+        {
+          "name": "Водоустойчиви ловни панталони",
+          "nameEn": "Waterproof Hunting Pants",
+          "collection": {
+            "title": "Водоустойчиви ловни панталони",
+            "handle": "lovni-pantaloni-za-lov",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "Водоустойчив ловен панталон | 5WL",
+              "handle": "vodoustoichiv-loven-pantalon"
+            },
+            {
+              "title": "Камуфлажен панталон за лов - водоустойчив | 5WL",
+              "handle": "kamuflazhen-loven-pantalon-vodoustoichiv"
+            }
+          ]
+        },
+        {
+          "name": "Летни ловни панталони",
+          "nameEn": "Summer Hunting Pants",
+          "collection": {
+            "title": "Летни ловни панталони",
+            "handle": "letni-lovni-pantaloni",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "XPR безшумен летен ловен панталон | Photocamouflage®",
+              "handle": "hunting-pants-s-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ловно облекло",
+      "nameEn": "Hunting Clothing",
+      "collection": {
+        "title": "Ловно облекло",
+        "handle": "lovno-obleklo",
+        "inactive": false
+      },
+      "children": [
+        {
+          "name": "Термо бельо за лов",
+          "nameEn": "Hunting Base Layers",
+          "collection": {
+            "title": "Термо бельо за лов",
+            "handle": "termo-belio-za-lov",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "2BL Мерино термо клин за лов - термобельо Synertech®",
+              "handle": "2bl-nai-dobriyat-merinosov-loven-bazov-sloy-klin-termo-belyo-dolnitsa"
+            },
+            {
+              "title": "Камуфлажни боксерки за лов | 3DX",
+              "handle": "kamuflazhni-bokserki-3dx"
+            },
+            {
+              "title": "Камуфлажни ловни боксерки | Hide-X",
+              "handle": "lovni-bokserki-kamuflazh-hide-x"
+            },
+            {
+              "title": "Ловни боксерки HILLMAN",
+              "handle": "hunt-underwear"
+            },
+            {
+              "title": "Мъжки боксерки за лов | Alpha Base 6\"",
+              "handle": "bokserki-za-lov"
+            },
+            {
+              "title": "Мъжки термо клин за лов с цип | Core Pro 300",
+              "handle": "termo-klin-za-lov-core-pro-300"
+            },
+            {
+              "title": "Термо бельо за лов с цип - Core Pro 200 | HILLMAN",
+              "handle": "termo-belyo-za-lov"
+            },
+            {
+              "title": "Термо блуза за лов от мериносова вълна | 2BL",
+              "handle": "termo-bluza-za-lov-merinosova-valna"
+            }
+          ]
+        },
+        {
+          "name": "Ловни тениски, блузи и ризи",
+          "nameEn": "Hunting Shirts",
+          "collection": {
+            "title": "Ловни тениски, блузи и ризи",
+            "handle": "lovno-obleklo-teniski-bluzi-rizi",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "Алфа тениска",
+              "handle": "alfa-teniska"
+            },
+            {
+              "title": "Ловна памучна тениска DGT с дълъг ръкав",
+              "handle": "shirt-dgt-cotton-ls"
+            },
+            {
+              "title": "Ловна памучна тениска DGT с къс ръкав",
+              "handle": "shirt-cotton-ss"
+            },
+            {
+              "title": "Ловна тениска от бамбук | 1UL",
+              "handle": "lovna-teniska-bambuk"
+            },
+            {
+              "title": "Поло тениска DGT от памук - къс ръкав",
+              "handle": "polo-shirt-cotton-ss"
+            },
+            {
+              "title": "Тениска с дълъг ръкав за лов от бамбук | 1UL",
+              "handle": "lovna-teniska-s-dalag-rakav"
+            },
+            {
+              "title": "Камуфлажна тениска 3DX | Scent 0 Base Layer",
+              "handle": "kamuflazhna-teniska"
+            },
+            {
+              "title": "Камуфлажна ловна тениска Hide-X | Scent 0 Base Layer",
+              "handle": "lovna-teniska-kamuflazh"
+            },
+            {
+              "title": "Ловна тениска Umber | Scent 0 Base Layer",
+              "handle": "lovna-teniska"
+            }
+          ]
+        },
+        {
+          "name": "Ловни костюми",
+          "nameEn": "Hunting Suits",
+          "collection": null,
+          "products": [
+            {
+              "title": "Камуфлажен комплект - костюм за лов ARGO® | Камуфлажни дрехи",
+              "handle": "kamuflajen-komplekt-kostyum-za-lov"
+            },
+            {
+              "title": "Ловен костюм - комплект зимно яке и панталон за лов ARGO®",
+              "handle": "loven-kostyum-zimen-komplekt-za-lov"
+            },
+            {
+              "title": "Полар за лов - костюм от 2 части",
+              "handle": "loven-polar-daybreak"
+            }
+          ]
+        },
+        {
+          "name": "Ловни шапки и маски",
+          "nameEn": "Hunting Hats & Masks",
+          "collection": {
+            "title": "ЗИМНО ОБЛЕКЛО ▸ ШАПКИ И МАСКИ",
+            "handle": "w-headwear",
+            "inactive": true
+          },
+          "products": [
+            {
+              "title": "[16μm] Мериносова термо шапка за лов",
+              "handle": "merino-beanie"
+            },
+            {
+              "title": "Маска плетена - балаклава",
+              "handle": "maska-balaclava"
+            },
+            {
+              "title": "Плетена шапка с козирка",
+              "handle": "lovna-zimna-shapka"
+            }
+          ]
+        },
+        {
+          "name": "Ловни чорапи",
+          "nameEn": "Hunting Socks",
+          "collection": null,
+          "products": [
+            {
+              "title": "Ултратопли мерино ловни чорапи [HC]",
+              "handle": "winter-hunting-socks-merino"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ловни обувки",
+      "nameEn": "Hunting Boots",
+      "collection": {
+        "title": "Ловни обувки",
+        "handle": "lovni-obuvki-za-lov",
+        "inactive": false
+      },
+      "children": [
+        {
+          "name": "Водоустойчиви ловни обувки",
+          "nameEn": "Waterproof Hunting Boots",
+          "collection": null,
+          "products": [
+            {
+              "title": "Ловни обувки водоустойчиви | DryHunt™ за лов 4-сезона",
+              "handle": "lovni-obuvki-za-lov-vodoustoychivi"
+            }
+          ]
+        },
+        {
+          "name": "Зимни ловни обувки",
+          "nameEn": "Insulated Hunting Boots",
+          "collection": null,
+          "products": [
+            {
+              "title": "Ловни обувки зимни водоустойчиви | Aerogel™ за лов 3-сезона",
+              "handle": "lovni-obuvki-za-lov-zimni"
+            }
+          ]
+        },
+        {
+          "name": "Леки ловни обувки",
+          "nameEn": "Lightweight Hunting Boots",
+          "collection": null,
+          "products": [
+            {
+              "title": "Летни туристически обувки | Ловни кецове | Мъжки и дамски",
+              "handle": "letni-turisticheski-obuvki-lovni-ketsove-muzhki-damski-mazhki-kecove"
+            }
+          ]
+        },
+        {
+          "name": "Ловни обувки за широко ходило",
+          "nameEn": "Wide Hunting Boots",
+          "collection": {
+            "title": "Ловни обувки и боти за широко ходило (ЕЕ)",
+            "handle": "custom-collection",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "Ловни обувки Aerogel™ | Широко ходило",
+              "handle": "aerogel-3"
+            },
+            {
+              "title": "Ловни обувки DryHunt™ | Широко ходило",
+              "handle": "dryhunt-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ловно оборудване и аксесоари",
+      "nameEn": "Hunting Accessories",
+      "collection": {
+        "title": "Ловно оборудване и аксесоари",
+        "handle": "lovno-oborudvane-kalaf-puska-carabina-patrondash-ranici-lov",
+        "inactive": false
+      },
+      "children": [
+        {
+          "name": "Ловни раници",
+          "nameEn": "Hunting Backpacks",
+          "collection": {
+            "title": "Ловни раници",
+            "handle": "lovni-ranici",
+            "inactive": false
+          },
+          "products": [
+            {
+              "title": "Chairpack XWP40 - водоустойчива раница с вграден стол",
+              "handle": "chairpack"
+            },
+            {
+              "title": "Раница за лов ARGO® едноцветна",
+              "handle": "raniza-argo"
+            },
+            {
+              "title": "Раница за лов ARGO® камуфлаж",
+              "handle": "ranica-argo"
+            }
+          ]
+        },
+        {
+          "name": "Паласки и патрондаши",
+          "nameEn": "Cartridge Belts & Pouches",
+          "collection": {
+            "title": "АКСЕСОАРИ ▸ ПАЛАСКИ | ПАТРОНДАШИ",
+            "handle": "cartridge-pouches",
+            "inactive": true
+          },
+          "products": [
+            {
+              "title": "Магнитна паласка за карабина",
+              "handle": "rifle-pouch"
+            },
+            {
+              "title": "Патрондаш",
+              "handle": "cartridge-belt"
+            }
+          ]
+        },
+        {
+          "name": "Аксесоари за оръжие",
+          "nameEn": "Gun Accessories",
+          "collection": null,
+          "products": [
+            {
+              "title": "Задтилък - предпазител за приклад с патрондаш 12 кал. Argo",
+              "handle": "stock_protector"
+            },
+            {
+              "title": "Задтилък за карабина с регулатор на височина на приклада Argo",
+              "handle": "rifle_stock_protector"
+            },
+            {
+              "title": "Смазка универсална ARGO®",
+              "handle": "grease_universal"
+            },
+            {
+              "title": "Универсална фиброоптична мушка",
+              "handle": "fiber_optic_fly"
+            }
+          ]
+        },
+        {
+          "name": "Други ловни аксесоари",
+          "nameEn": "Other Hunting Accessories",
+          "collection": null,
+          "products": [
+            {
+              "title": "Сигнална ластична лента за лов",
+              "handle": "blaze-tape-hunt"
+            },
+            {
+              "title": "Уред за ръчно изхвърляне на панички",
+              "handle": "device_disposal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Тениски и хавлии Gamewear 3D",
+      "nameEn": "Gamewear 3D T-Shirts & Towels",
+      "collection": {
+        "title": "Gamewear 3D тениски и кърпи с дивеч",
+        "handle": "gamewear-3d",
+        "inactive": false
+      },
+      "children": [
+        {
+          "name": "Тениски с дивеч",
+          "nameEn": "Wildlife T-Shirts",
+          "collection": {
+            "title": "GAMEWEAR 3D ▸ЕВРОПА ▸ ВСИЧКИ",
+            "handle": "gamewear-3d-t-shirts-europe-all",
+            "inactive": true
+          },
+          "products": [
+            {
+              "title": "Зеленоглава Патица Тениска - Дълъг Ръкав",
+              "handle": "mallard-camo-te"
+            },
+            {
+              "title": "Памучна тениска DGT благороден елен дълъг ръкав",
+              "handle": "t-shirt-red-deer-dgt-cotton-long-sleeve"
+            },
+            {
+              "title": "Памучна тениска DGT благороден елен къс ръкав",
+              "handle": "t-shirt-red-deer-dgt-cotton-long-sleeve-1"
+            },
+            {
+              "title": "Памучна тениска DGT диво прасе дълъг ръкав",
+              "handle": "t-shirt-wild-boar-dgt-cotton-long-sleeve"
+            },
+            {
+              "title": "Памучна тениска DGT диво прасе къс ръкав",
+              "handle": "cotton-hog-shirt"
+            },
+            {
+              "title": "Памучна тениска DGT сърна дълъг ръкав",
+              "handle": "t-shirt-r-deer-dgt-cotton-long-sleeve"
+            },
+            {
+              "title": "Памучна тениска DGT сърна къс ръкав",
+              "handle": "deer-cotton-t"
+            }
+          ]
+        },
+        {
+          "name": "Хавлии с дивеч",
+          "nameEn": "Wildlife Towels",
+          "collection": {
+            "title": "GAMEWEAR 3D ▸ ХАВЛИИ ▸ ВСИЧКИ",
+            "handle": "gamewear-3d-towels-all",
+            "inactive": true
+          },
+          "products": [
+            {
+              "title": "30x50 см 3D хавлия диво прасе",
+              "handle": "boar-3d-towel"
+            },
+            {
+              "title": "30x50cm 3D Хавлия Белочела Патица",
+              "handle": "goose-towel-3d"
+            },
+            {
+              "title": "30x50см 3D Хавлия Зеленоглава Патица",
+              "handle": "duck-towel-3d"
+            },
+            {
+              "title": "70x140 см 3D хавлия бягащ вълк",
+              "handle": "wolf-towel-camo"
+            },
+            {
+              "title": "70x140 см 3D хавлия диво прасе",
+              "handle": "hog-towel-3d"
+            },
+            {
+              "title": "70x140 см 3D хавлия заек",
+              "handle": "hare-towel-3d"
+            },
+            {
+              "title": "70x140cm 3D Хавлия Дива Коза",
+              "handle": "chamois-3d-t"
+            },
+            {
+              "title": "70x140cm 3D Хавлия Елен",
+              "handle": "elk-3d-towel"
+            },
+            {
+              "title": "70x140cm 3D Хавлия Зеленоглава Патица",
+              "handle": "mallard-towel"
+            },
+            {
+              "title": "70x140см 3D Хавлия Бекас",
+              "handle": "woodcock-towel"
+            },
+            {
+              "title": "70x140см 3D Хавлия Белочела Гъска",
+              "handle": "goose-towel"
+            },
+            {
+              "title": "70x140см 3D Хавлия Сръндак",
+              "handle": "deer-3d-towel"
+            },
+            {
+              "title": "70x140см 3D Хавлия Фазан",
+              "handle": "pheasant-towel"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import type {
   BreadcrumbSummary,
+  CategorySummary,
   StoreLanguage,
   StoreSummary,
   SubcategorySummary,
@@ -19,6 +20,50 @@ export const trailOf = (
   parent: BreadcrumbSummary | null,
   language: StoreLanguage
 ) => [HOME[language], ...(parent ? [parent.name] : []), breadcrumb.name]
+
+/** A level of a trail, with its English name for a tooltip. */
+export type TrailItem = { name: string; nameEn: string }
+
+type Category = Pick<CategorySummary, "name" | "nameEn">
+type Subcategory = Pick<SubcategorySummary, "name" | "nameEn" | "isAll">
+
+/**
+ * The 2-level trail of the menu taxonomy: Home › main category › sub-category.
+ * An "All …" sub-category is not a level of its own, so the trail ends at its main category.
+ */
+export const categoryTrailOf = (
+  main: Category,
+  sub: Subcategory | null,
+  language: StoreLanguage
+): TrailItem[] => [
+  { name: HOME[language], nameEn: "Home" },
+  { name: main.name, nameEn: main.nameEn },
+  ...(sub && !sub.isAll ? [{ name: sub.name, nameEn: sub.nameEn }] : []),
+]
+
+/**
+ * The category trail of every collection, by its `docId`. It follows the category the
+ * collection belongs to, not the "All …" entries that repeat it.
+ */
+export function categoryTrailsByCollection(stores: StoreSummary[]) {
+  const trails = new Map<number, TrailItem[]>()
+  for (const store of stores) {
+    const trailByCategory = new Map<number, TrailItem[]>()
+    for (const main of store.categories)
+      for (const sub of main.subcategories)
+        trailByCategory.set(
+          sub.docId,
+          categoryTrailOf(main, sub, store.language)
+        )
+    for (const main of store.categories)
+      for (const sub of main.subcategories)
+        for (const c of sub.collections) {
+          const trail = trailByCategory.get(c.categoryId)
+          if (trail) trails.set(c.docId, trail)
+        }
+  }
+  return trails
+}
 
 /** The trail of every collection with a place in the breadcrumbs, by its `docId`. */
 export function trailsByCollection(stores: StoreSummary[]) {

@@ -17,6 +17,7 @@ import {
 
 import {
   BreadcrumbTree,
+  CategoryTrail,
   ProductGroup,
   Trail,
 } from "@/components/breadcrumb-tree"
@@ -34,6 +35,7 @@ import { Tree, TreeFile, TreeFolder } from "@/components/ui/file-tree"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import {
   breadcrumbRootId,
+  categoryTrailsByCollection,
   placedGroupId,
   productsGroupId,
   subProductsId,
@@ -127,6 +129,10 @@ export function CategoryExplorer({
   /** Show only collections with a place in the breadcrumbs. */
   const [onlyBreadcrumbs, setOnlyBreadcrumbs] = React.useState(false)
   const trails = React.useMemo(() => trailsByCollection(stores), [stores])
+  const categoryTrails = React.useMemo(
+    () => categoryTrailsByCollection(stores),
+    [stores]
+  )
 
   const q = query.trim().toLowerCase()
 
@@ -651,6 +657,13 @@ export function CategoryExplorer({
                                   {onlyBreadcrumbs && (
                                     <Trail items={trails.get(c.docId) ?? []} />
                                   )}
+                                  {/* Under "All …" the tree doesn't show the collection's own category. */}
+                                  {(onlyBreadcrumbs || sub.isAll) &&
+                                    categoryTrails.has(c.docId) && (
+                                      <CategoryTrail
+                                        items={categoryTrails.get(c.docId)!}
+                                      />
+                                    )}
                                 </span>
                                 {c.inactive && (
                                   <span className="shrink-0 rounded-full border px-1.5 text-[11px] text-muted-foreground">

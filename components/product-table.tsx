@@ -6,30 +6,37 @@ import { EnglishTooltip } from "@/components/english-tooltip"
 import { StoreBadge } from "@/components/store-badge"
 import type { ProductSummary, StoreCode, StoreSummary } from "@/lib/categories"
 
-type Category = { name: string; nameEn: string }
+type Level = { name: string; nameEn: string }
 
 export type ProductRow = {
   product: ProductSummary
   store: StoreCode
-  /** Null if the product has no category. */
-  main: Category | null
-  sub: Category | null
+  /** The breadcrumb levels of its trail; null if it has no breadcrumb. */
+  main: Level | null
+  /** Null if it has no breadcrumb, or sits on a main level. */
+  sub: Level | null
 }
 
-/** Every product of the stores, in menu order, then the ones without a category. */
+/** Every product of the stores, in breadcrumb order, then the ones without a breadcrumb. */
 export function productRows(stores: StoreSummary[]): ProductRow[] {
   return stores.flatMap((store) => [
-    ...store.categories.flatMap((main) =>
-      main.subcategories.flatMap((sub) =>
+    ...store.breadcrumbs.flatMap((main) => [
+      ...main.children.flatMap((sub) =>
         sub.products.map((product) => ({
           product,
           store: store.code,
           main,
           sub,
         }))
-      )
-    ),
-    ...store.uncategorizedProducts.map((product) => ({
+      ),
+      ...main.products.map((product) => ({
+        product,
+        store: store.code,
+        main,
+        sub: null,
+      })),
+    ]),
+    ...store.unplacedProducts.map((product) => ({
       product,
       store: store.code,
       main: null,
@@ -65,8 +72,8 @@ export function ProductTable({
           <tr className="border-b">
             {showStore && <th className={th}>Store</th>}
             <th className={th}>Product</th>
-            <th className={th}>Main category</th>
-            <th className={th}>Subcategory</th>
+            <th className={th}>Breadcrumb main</th>
+            <th className={th}>Breadcrumb sub</th>
           </tr>
         </thead>
         <tbody>
@@ -99,24 +106,22 @@ export function ProductTable({
                   </span>
                 </span>
               </td>
-              {main && sub ? (
+              {main ? (
                 <>
                   <td className="px-3 py-1.5 align-top">
-                    <span className="flex items-center gap-1">
-                      <EnglishTooltip name={main.name} nameEn={main.nameEn} />
-                      <CopyNameButton name={main.name} />
-                    </span>
+                    <LevelCell level={main} />
                   </td>
                   <td className="px-3 py-1.5 align-top">
-                    <span className="flex items-center gap-1">
-                      <EnglishTooltip name={sub.name} nameEn={sub.nameEn} />
-                      <CopyNameButton name={sub.name} />
-                    </span>
+                    {sub ? (
+                      <LevelCell level={sub} />
+                    ) : (
+                      <Warning>Needs a sub-level</Warning>
+                    )}
                   </td>
                 </>
               ) : (
                 <td colSpan={2} className="px-3 py-1.5 align-top">
-                  <Warning>No category</Warning>
+                  <Warning>No breadcrumb</Warning>
                 </td>
               )}
             </tr>
@@ -124,5 +129,14 @@ export function ProductTable({
         </tbody>
       </table>
     </div>
+  )
+}
+
+function LevelCell({ level }: { level: Level }) {
+  return (
+    <span className="flex items-center gap-1">
+      <EnglishTooltip name={level.name} nameEn={level.nameEn} />
+      <CopyNameButton name={level.name} />
+    </span>
   )
 }
